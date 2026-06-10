@@ -1,0 +1,3669 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTalaba.uz — O'zbekistondagi eng katta ta'lim resurslari platformasi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+        
+        :root {
+            --g: #1a7a4a;
+            --gm: #2d9e63;
+            --gl: #e8f5ee;
+            --gd: #125533;
+            --navy: #1b2d4a;
+            --gold: #c9860a;
+            --goldf: #fff8e6;
+            --txt: #1c2b3a;
+            --muted: #5a6a7a;
+            --bdr: #d9e3ec;
+            --bg: #f4f7fa;
+            --wh: #fff;
+            --rad: 10px;
+            --sh: 0 2px 12px rgba(26, 122, 74, .09);
+            --premium: #8b5cf6;
+            --premf: #f5f0ff;
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg);
+            color: var(--txt);
+            min-height: 100vh
+        }
+        /* PAGES */
+        
+        .page {
+            display: none
+        }
+        
+        .page.active {
+            display: block
+        }
+        /* ===== HEADER ===== */
+        
+        header {
+            background: var(--navy);
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, .2)
+        }
+        
+        .hdr-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, .1);
+            max-width: 1280px;
+            margin: 0 auto
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            flex-shrink: 0;
+            cursor: pointer
+        }
+        
+        .logo-ic {
+            width: 38px;
+            height: 38px;
+            background: var(--gm);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Merriweather', serif;
+            font-weight: 700;
+            font-size: 13px;
+            color: #fff
+        }
+        
+        .logo-tx {
+            font-size: 22px;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -.5px
+        }
+        
+        .logo-tx span {
+            color: #4ede9a
+        }
+        
+        .hdr-srch {
+            display: flex;
+            flex: 1;
+            max-width: 500px
+        }
+        
+        .hdr-srch input {
+            flex: 1;
+            padding: 9px 16px;
+            border: none;
+            border-radius: 8px 0 0 8px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 14px;
+            outline: none;
+            background: #fff;
+            color: var(--txt)
+        }
+        
+        .hdr-srch button {
+            background: var(--gm);
+            color: #fff;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            white-space: nowrap
+        }
+        
+        .hdr-srch button:hover {
+            background: var(--g)
+        }
+        
+        .hdr-acts {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-shrink: 0
+        }
+        
+        .btn-sub {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap
+        }
+        
+        .btn-sub:hover {
+            opacity: .9
+        }
+        
+        .btn-upload {
+            background: var(--gm);
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap
+        }
+        
+        .btn-upload:hover {
+            background: var(--g)
+        }
+        
+        .btn-login {
+            background: transparent;
+            color: #fff;
+            border: 1.5px solid rgba(255, 255, 255, .35);
+            padding: 7px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap
+        }
+        
+        .btn-login:hover {
+            border-color: #fff
+        }
+        
+        .btn-admin {
+            background: #374151;
+            color: #fff;
+            border: none;
+            padding: 7px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            font-size: 12px;
+            font-weight: 700
+        }
+        
+        .btn-admin:hover {
+            background: #1f2937
+        }
+        
+        .avatar-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--gm);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+            display: none;
+            align-items: center;
+            justify-content: center
+        }
+        
+        .hdr-nav {
+            display: flex;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            overflow-x: auto;
+            scrollbar-width: none
+        }
+        
+        .hdr-nav::-webkit-scrollbar {
+            display: none
+        }
+        
+        .nav-tab {
+            display: inline-block;
+            padding: 9px 14px;
+            color: rgba(255, 255, 255, .72);
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 3px solid transparent;
+            transition: all .2s;
+            white-space: nowrap;
+            cursor: pointer;
+            background: none;
+            border-left: none;
+            border-right: none;
+            border-top: none
+        }
+        
+        .nav-tab:hover,
+        .nav-tab.active {
+            color: #4ede9a;
+            border-bottom-color: #4ede9a
+        }
+        /* ===== HERO ===== */
+        
+        .hero {
+            background: linear-gradient(135deg, #1a3d2b, #1b4d36);
+            padding: 40px 24px 32px;
+            text-align: center;
+            border-bottom: 3px solid #2d9e63
+        }
+        
+        .hero h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+            line-height: 1.3
+        }
+        
+        .hero p {
+            color: rgba(255, 255, 255, .75);
+            font-size: 15px;
+            margin-bottom: 22px
+        }
+        
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap
+        }
+        
+        .stat-item {
+            text-align: center
+        }
+        
+        .stat-num {
+            font-size: 22px;
+            font-weight: 800;
+            color: #4ede9a
+        }
+        
+        .stat-lbl {
+            font-size: 11px;
+            color: rgba(255, 255, 255, .6)
+        }
+        /* ===== TYPE BAR ===== */
+        
+        .type-bar {
+            background: var(--wh);
+            border-bottom: 1px solid var(--bdr)
+        }
+        
+        .type-bar-in {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding: 0 24px
+        }
+        
+        .type-bar-in::-webkit-scrollbar {
+            display: none
+        }
+        
+        .type-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            padding: 11px 18px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            color: var(--muted);
+            font-family: 'Nunito', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all .2s
+        }
+        
+        .type-btn:hover {
+            color: var(--g)
+        }
+        
+        .type-btn.active {
+            color: var(--g);
+            border-bottom-color: var(--g)
+        }
+        
+        .type-btn .bdg {
+            font-size: 10px;
+            background: var(--bdr);
+            color: var(--muted);
+            padding: 1px 6px;
+            border-radius: 20px
+        }
+        
+        .type-btn.active .bdg {
+            background: var(--gl);
+            color: var(--g)
+        }
+        /* ===== MAIN LAYOUT ===== */
+        
+        .main {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 24px;
+            display: flex;
+            gap: 22px
+        }
+        /* ===== SIDEBAR ===== */
+        
+        .sidebar {
+            width: 230px;
+            flex-shrink: 0
+        }
+        
+        .sb-card {
+            background: var(--wh);
+            border-radius: var(--rad);
+            border: 1px solid var(--bdr);
+            margin-bottom: 14px;
+            box-shadow: var(--sh);
+            overflow: hidden
+        }
+        
+        .sb-title {
+            background: var(--navy);
+            color: #fff;
+            padding: 9px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px
+        }
+        
+        .sb-list {
+            list-style: none
+        }
+        
+        .sb-list li a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 14px;
+            text-decoration: none;
+            font-size: 13px;
+            color: var(--txt);
+            border-bottom: 1px solid #f0f4f8;
+            transition: background .15s;
+            cursor: pointer
+        }
+        
+        .sb-list li:last-child a {
+            border-bottom: none
+        }
+        
+        .sb-list li a:hover,
+        .sb-list li a.act {
+            background: var(--gl);
+            color: var(--g)
+        }
+        
+        .sb-list li a .cnt {
+            font-size: 11px;
+            background: var(--bg);
+            color: var(--muted);
+            padding: 1px 6px;
+            border-radius: 20px;
+            font-weight: 700
+        }
+        
+        .sb-list li a:hover .cnt,
+        .sb-list li a.act .cnt {
+            background: var(--gl);
+            color: var(--g)
+        }
+        /* SUBSCRIPTION BANNER in sidebar */
+        
+        .sub-banner {
+            background: linear-gradient(135deg, #6d28d9, #8b5cf6);
+            border-radius: var(--rad);
+            padding: 16px;
+            margin-bottom: 14px;
+            color: #fff;
+            text-align: center
+        }
+        
+        .sub-banner h4 {
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 6px
+        }
+        
+        .sub-banner p {
+            font-size: 12px;
+            opacity: .85;
+            margin-bottom: 12px;
+            line-height: 1.4
+        }
+        
+        .sub-banner .btn-sub-sm {
+            background: #fff;
+            color: #6d28d9;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            width: 100%
+        }
+        
+        .sub-banner .btn-sub-sm:hover {
+            background: #f5f0ff
+        }
+        /* ===== CONTENT ===== */
+        
+        .content {
+            flex: 1;
+            min-width: 0
+        }
+        
+        .content-hdr {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+        
+        .content-hdr-l h2 {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--navy)
+        }
+        
+        .content-hdr-l p {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 2px
+        }
+        
+        .content-hdr-r {
+            display: flex;
+            gap: 8px;
+            align-items: center
+        }
+        
+        .sort-sel {
+            border: 1px solid var(--bdr);
+            border-radius: 7px;
+            padding: 7px 10px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 13px;
+            color: var(--txt);
+            background: var(--wh);
+            cursor: pointer
+        }
+        
+        .btn-clr {
+            background: #fee2e2;
+            color: #c00;
+            border: 1px solid #fca5a5;
+            border-radius: 7px;
+            padding: 6px 10px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 12px;
+            cursor: pointer;
+            display: none
+        }
+        /* ===== DOC GRID ===== */
+        
+        .doc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+            gap: 14px
+        }
+        
+        .doc-card {
+            background: var(--wh);
+            border-radius: var(--rad);
+            border: 1px solid var(--bdr);
+            box-shadow: var(--sh);
+            display: flex;
+            flex-direction: column;
+            transition: transform .2s, box-shadow .2s;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative
+        }
+        
+        .doc-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(26, 122, 74, .14)
+        }
+        
+        .doc-card.locked::after {
+            content: "🔒";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 28px;
+            background: rgba(0, 0, 0, .45);
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            z-index: 2;
+            border-radius: var(--rad)
+        }
+        
+        .doc-thumb {
+            height: 105px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative
+        }
+        
+        .doc-thumb.t-ref {
+            background: #e8f5ee
+        }
+        
+        .doc-thumb.t-kurs {
+            background: #e6f0fb
+        }
+        
+        .doc-thumb.t-dip {
+            background: #fef6e4
+        }
+        
+        .doc-thumb.t-sla {
+            background: #fbeaf0
+        }
+        
+        .doc-thumb.t-dar {
+            background: #f0eaf8
+        }
+        
+        .doc-tag {
+            position: absolute;
+            top: 7px;
+            left: 7px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            padding: 2px 7px;
+            border-radius: 20px
+        }
+        
+        .tg-ref {
+            background: #d0eddf;
+            color: #125533
+        }
+        
+        .tg-kurs {
+            background: #cde0f7;
+            color: #0c447c
+        }
+        
+        .tg-dip {
+            background: #fde8b5;
+            color: #633806
+        }
+        
+        .tg-sla {
+            background: #f7ccd8;
+            color: #72243e
+        }
+        
+        .tg-dar {
+            background: #ddd0f0;
+            color: #3c3489
+        }
+        
+        .premium-tag {
+            position: absolute;
+            top: 7px;
+            right: 7px;
+            font-size: 10px;
+            font-weight: 700;
+            background: #8b5cf6;
+            color: #fff;
+            padding: 2px 7px;
+            border-radius: 20px
+        }
+        
+        .doc-body {
+            padding: 11px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 5px
+        }
+        
+        .doc-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--txt);
+            line-height: 1.4
+        }
+        
+        .doc-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto
+        }
+        
+        .doc-subj {
+            font-size: 11px;
+            color: var(--muted)
+        }
+        
+        .doc-pages {
+            font-size: 11px;
+            color: var(--muted)
+        }
+        
+        .doc-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 9px 11px;
+            border-top: 1px solid #f0f4f8
+        }
+        
+        .doc-dl {
+            font-size: 11px;
+            color: var(--muted)
+        }
+        
+        .btn-dl {
+            background: var(--gm);
+            color: #fff;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            font-size: 12px;
+            font-weight: 700
+        }
+        
+        .btn-dl:hover {
+            background: var(--g)
+        }
+        
+        .btn-dl.locked-btn {
+            background: #8b5cf6
+        }
+        
+        .btn-dl.locked-btn:hover {
+            background: #7c3aed
+        }
+        /* ===== PAGINATION ===== */
+        
+        .pagination {
+            display: flex;
+            gap: 5px;
+            justify-content: center;
+            margin-top: 24px;
+            flex-wrap: wrap
+        }
+        
+        .pg-btn {
+            width: 34px;
+            height: 34px;
+            border: 1px solid var(--bdr);
+            border-radius: 7px;
+            background: var(--wh);
+            color: var(--txt);
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+        
+        .pg-btn:hover,
+        .pg-btn.active {
+            background: var(--g);
+            border-color: var(--g);
+            color: #fff
+        }
+        
+        .pg-btn.dots {
+            cursor: default
+        }
+        
+        .pg-btn.dots:hover {
+            background: var(--wh);
+            color: var(--txt);
+            border-color: var(--bdr)
+        }
+        /* ===== MODALS ===== */
+        
+        .overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .55);
+            z-index: 500;
+            align-items: center;
+            justify-content: center;
+            padding: 16px
+        }
+        
+        .overlay.open {
+            display: flex
+        }
+        
+        .modal {
+            background: #fff;
+            border-radius: 14px;
+            width: 100%;
+            max-width: 560px;
+            max-height: 92vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, .28);
+            animation: slideUp .22s ease
+        }
+        
+        .modal.wide {
+            max-width: 720px
+        }
+        
+        .modal.narrow {
+            max-width: 420px
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateY(22px);
+                opacity: 0
+            }
+            to {
+                transform: none;
+                opacity: 1
+            }
+        }
+        
+        .mhdr {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 18px 22px 14px;
+            border-bottom: 1px solid var(--bdr)
+        }
+        
+        .mtitle {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--navy);
+            line-height: 1.3
+        }
+        
+        .mclose {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            color: var(--muted);
+            flex-shrink: 0;
+            margin-left: 10px;
+            line-height: 1
+        }
+        
+        .mclose:hover {
+            color: var(--txt)
+        }
+        
+        .mbody {
+            padding: 18px 22px
+        }
+        /* Doc modal */
+        
+        .doc-prev {
+            background: var(--bg);
+            border-radius: 10px;
+            height: 160px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 16px;
+            border: 2px dashed var(--bdr)
+        }
+        
+        .doc-prev p {
+            font-size: 12px;
+            color: var(--muted)
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px
+        }
+        
+        .info-it label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            color: var(--muted);
+            display: block;
+            margin-bottom: 2px
+        }
+        
+        .info-it p {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--txt)
+        }
+        
+        .mactions {
+            display: flex;
+            gap: 8px
+        }
+        
+        .btn-prim {
+            flex: 1;
+            background: var(--gm);
+            color: #fff;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            font-size: 14px;
+            font-weight: 700
+        }
+        
+        .btn-prim:hover {
+            background: var(--g)
+        }
+        
+        .btn-prim.purple {
+            background: #8b5cf6
+        }
+        
+        .btn-prim.purple:hover {
+            background: #7c3aed
+        }
+        
+        .btn-sec {
+            background: var(--wh);
+            color: var(--txt);
+            border: 1.5px solid var(--bdr);
+            padding: 11px 14px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            font-size: 13px;
+            font-weight: 600
+        }
+        
+        .btn-sec:hover {
+            border-color: var(--g);
+            color: var(--g)
+        }
+        /* Forms */
+        
+        .fg {
+            margin-bottom: 13px
+        }
+        
+        .fg label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 4px
+        }
+        
+        .fg input,
+        .fg select,
+        .fg textarea {
+            width: 100%;
+            border: 1.5px solid var(--bdr);
+            border-radius: 8px;
+            padding: 9px 11px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 14px;
+            color: var(--txt);
+            outline: none;
+            transition: border-color .2s;
+            background: #fff
+        }
+        
+        .fg input:focus,
+        .fg select:focus,
+        .fg textarea:focus {
+            border-color: var(--g)
+        }
+        
+        .fg textarea {
+            resize: vertical;
+            min-height: 75px
+        }
+        /* Upload zone */
+        
+        .upzone {
+            border: 2px dashed var(--bdr);
+            border-radius: 10px;
+            padding: 28px;
+            text-align: center;
+            cursor: pointer;
+            background: var(--bg);
+            margin-bottom: 14px;
+            transition: all .2s
+        }
+        
+        .upzone:hover {
+            border-color: var(--g);
+            background: var(--gl)
+        }
+        
+        .upzone p {
+            font-size: 13px;
+            color: var(--muted)
+        }
+        
+        .upzone strong {
+            color: var(--g)
+        }
+        /* Login tabs */
+        
+        .ltabs {
+            display: flex;
+            border-bottom: 1px solid var(--bdr);
+            margin-bottom: 18px
+        }
+        
+        .ltab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            border: none;
+            background: none;
+            font-family: 'Nunito', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--muted);
+            border-bottom: 3px solid transparent;
+            transition: all .2s
+        }
+        
+        .ltab.active {
+            color: var(--g);
+            border-bottom-color: var(--g)
+        }
+        
+        .lform {
+            display: none
+        }
+        
+        .lform.active {
+            display: block
+        }
+        
+        .forgot {
+            text-align: center;
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 10px
+        }
+        
+        .forgot a {
+            color: var(--g)
+        }
+        /* ===== SUBSCRIPTION PAGE ===== */
+        
+        .sub-hero {
+            background: linear-gradient(135deg, #4c1d95, #6d28d9, #8b5cf6);
+            padding: 48px 24px;
+            text-align: center;
+            color: #fff
+        }
+        
+        .sub-hero h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px
+        }
+        
+        .sub-hero p {
+            font-size: 15px;
+            opacity: .85;
+            max-width: 500px;
+            margin: 0 auto
+        }
+        
+        .plans-grid {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 32px 24px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px
+        }
+        
+        .plan-card {
+            background: var(--wh);
+            border-radius: 14px;
+            border: 2px solid var(--bdr);
+            padding: 24px;
+            position: relative;
+            transition: transform .2s, box-shadow .2s
+        }
+        
+        .plan-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, .12)
+        }
+        
+        .plan-card.featured {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, .12)
+        }
+        
+        .plan-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #8b5cf6;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 14px;
+            border-radius: 20px;
+            white-space: nowrap
+        }
+        
+        .plan-name {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 6px
+        }
+        
+        .plan-price {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--g);
+            margin-bottom: 4px
+        }
+        
+        .plan-price span {
+            font-size: 14px;
+            color: var(--muted);
+            font-weight: 600
+        }
+        
+        .plan-period {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 18px
+        }
+        
+        .plan-features {
+            list-style: none;
+            margin-bottom: 20px
+        }
+        
+        .plan-features li {
+            font-size: 13px;
+            color: var(--txt);
+            padding: 5px 0;
+            border-bottom: 1px solid #f0f4f8;
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+        
+        .plan-features li:last-child {
+            border: none
+        }
+        
+        .plan-features li .ok {
+            color: var(--g);
+            font-weight: 700
+        }
+        
+        .plan-features li .no {
+            color: #ccc
+        }
+        
+        .btn-choose {
+            width: 100%;
+            padding: 11px;
+            border-radius: 9px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            background: var(--g);
+            color: #fff
+        }
+        
+        .btn-choose:hover {
+            background: var(--gm)
+        }
+        
+        .btn-choose.purple {
+            background: #8b5cf6
+        }
+        
+        .btn-choose.purple:hover {
+            background: #7c3aed
+        }
+        
+        .sub-features {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 24px 40px
+        }
+        
+        .sub-features h2 {
+            text-align: center;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 20px
+        }
+        
+        .feat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px
+        }
+        
+        .feat-item {
+            background: var(--wh);
+            border-radius: var(--rad);
+            border: 1px solid var(--bdr);
+            padding: 18px;
+            text-align: center
+        }
+        
+        .feat-icon {
+            font-size: 28px;
+            margin-bottom: 8px
+        }
+        
+        .feat-item h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 4px
+        }
+        
+        .feat-item p {
+            font-size: 12px;
+            color: var(--muted)
+        }
+        /* ===== PAYMENT MODAL ===== */
+        
+        .pay-plan-info {
+            background: var(--premf);
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 16px;
+            border: 1px solid #c4b5fd
+        }
+        
+        .pay-plan-info h4 {
+            color: #6d28d9;
+            font-size: 15px;
+            font-weight: 800
+        }
+        
+        .pay-plan-info p {
+            color: #7c3aed;
+            font-size: 13px;
+            margin-top: 3px
+        }
+        
+        .pay-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px
+        }
+        
+        .pay-method {
+            border: 2px solid var(--bdr);
+            border-radius: 8px;
+            padding: 8px 14px;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            background: var(--wh);
+            transition: all .2s
+        }
+        
+        .pay-method.active {
+            border-color: #8b5cf6;
+            color: #8b5cf6;
+            background: var(--premf)
+        }
+        
+        .card-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px
+        }
+        /* ===== PROFILE PAGE ===== */
+        
+        .profile-wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px
+        }
+        
+        .profile-top {
+            background: var(--wh);
+            border-radius: 14px;
+            border: 1px solid var(--bdr);
+            padding: 24px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 20px;
+            box-shadow: var(--sh)
+        }
+        
+        .profile-ava {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: var(--gm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 28px;
+            font-weight: 700;
+            flex-shrink: 0
+        }
+        
+        .profile-info h2 {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--navy)
+        }
+        
+        .profile-info p {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 2px
+        }
+        
+        .profile-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--premf);
+            color: #8b5cf6;
+            border: 1px solid #c4b5fd;
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 8px
+        }
+        
+        .profile-tabs {
+            display: flex;
+            gap: 0;
+            border-bottom: 2px solid var(--bdr);
+            margin-bottom: 20px
+        }
+        
+        .ptab {
+            padding: 10px 20px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            transition: all .2s
+        }
+        
+        .ptab.active {
+            color: var(--g);
+            border-bottom-color: var(--g)
+        }
+        
+        .pane {
+            display: none
+        }
+        
+        .pane.active {
+            display: block
+        }
+        
+        .saved-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px
+        }
+        
+        .sub-status-card {
+            background: linear-gradient(135deg, #6d28d9, #8b5cf6);
+            color: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px
+        }
+        
+        .sub-status-card h3 {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 6px
+        }
+        
+        .sub-status-card p {
+            font-size: 13px;
+            opacity: .85
+        }
+        
+        .sub-status-card .expires {
+            font-size: 12px;
+            opacity: .7;
+            margin-top: 6px
+        }
+        
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px
+        }
+        
+        .history-table th {
+            text-align: left;
+            padding: 10px 12px;
+            background: var(--bg);
+            border-bottom: 2px solid var(--bdr);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            color: var(--muted)
+        }
+        
+        .history-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #f0f4f8
+        }
+        
+        .history-table tr:last-child td {
+            border: none
+        }
+        
+        .badge-success {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700
+        }
+        
+        .badge-pending {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700
+        }
+        /* ===== FOOTER ===== */
+        
+        footer {
+            background: var(--navy);
+            color: rgba(255, 255, 255, .72);
+            padding: 28px 24px 18px;
+            margin-top: 40px
+        }
+        
+        .footer-in {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 22px;
+            margin-bottom: 22px
+        }
+        
+        .fc h4 {
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px
+        }
+        
+        .fc ul {
+            list-style: none
+        }
+        
+        .fc ul li {
+            margin-bottom: 7px
+        }
+        
+        .fc ul li a {
+            color: rgba(255, 255, 255, .55);
+            text-decoration: none;
+            font-size: 12px;
+            cursor: pointer
+        }
+        
+        .fc ul li a:hover {
+            color: #4ede9a
+        }
+        
+        .footer-bot {
+            border-top: 1px solid rgba(255, 255, 255, .1);
+            padding-top: 14px;
+            text-align: center;
+            font-size: 11px;
+            color: rgba(255, 255, 255, .35);
+            max-width: 1280px;
+            margin: 0 auto
+        }
+        /* ===== TOAST ===== */
+        
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            z-index: 9999;
+            background: var(--navy);
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .22);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all .3s;
+            pointer-events: none;
+            max-width: 320px
+        }
+        
+        .toast.show {
+            transform: none;
+            opacity: 1
+        }
+        /* ===== EMPTY ===== */
+        
+        .empty {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--muted)
+        }
+        
+        .empty .ei {
+            font-size: 44px;
+            margin-bottom: 10px
+        }
+        
+        .empty p {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--txt);
+            margin-bottom: 4px
+        }
+        
+        .empty span {
+            font-size: 13px
+        }
+        /* LOCKED notice */
+        
+        .lock-notice {
+            background: var(--premf);
+            border: 1px solid #c4b5fd;
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin-bottom: 16px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start
+        }
+        
+        .lock-notice .ln-icon {
+            font-size: 22px;
+            flex-shrink: 0
+        }
+        
+        .lock-notice h4 {
+            color: #6d28d9;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 3px
+        }
+        
+        .lock-notice p {
+            color: #7c3aed;
+            font-size: 12px
+        }
+        
+        @media(max-width:820px) {
+            .sidebar {
+                display: none
+            }
+            .main {
+                padding: 14px
+            }
+            .doc-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr))
+            }
+        }
+        
+        @media(max-width:600px) {
+            .hero h1 {
+                font-size: 20px
+            }
+            .hdr-acts .btn-upload {
+                display: none
+            }
+            .settings-grid {
+                grid-template-columns: 1fr
+            }
+            .chart-row {
+                grid-template-columns: 1fr
+            }
+            .card-fields {
+                grid-template-columns: 1fr
+            }
+        }
+        
+        @media(max-width:480px) {
+            .admin-sidebar {
+                display: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ======== HEADER ======== -->
+    <header id="siteHeader" style="display:none">
+        <div class="hdr-top">
+            <div class="logo" onclick="showPage('home')">
+                <div class="logo-ic">ET</div>
+                <div class="logo-tx">EduTalaba<span>.uz</span></div>
+            </div>
+            <div class="hdr-srch">
+                <input type="text" id="srchIn" placeholder="Referat, kurs ishi, fan nomi qidiring..." />
+                <button onclick="doSearch()">🔍 Qidirish</button>
+            </div>
+            <div class="hdr-acts">
+                <button class="btn-sub" onclick="showPage('subscription')">⭐ Obuna</button>
+                <div id="guestBtns">
+                    <button class="btn-login" onclick="openM('loginModal')" style="margin-right:6px">Kirish</button>
+                </div>
+                <div id="userBtns" style="display:none;gap:8px;align-items:center">
+                    <button class="avatar-btn" id="avatarBtn" onclick="showPage('profile')" style="display:flex">J</button>
+                    <button class="btn-login" onclick="logout()">Chiqish</button>
+                </div>
+            </div>
+        </div>
+        <nav class="hdr-nav">
+            <button class="nav-tab active" data-nav="home" onclick="navGo('home',this)">Bosh sahifa</button>
+            <button class="nav-tab" data-nav="referat" onclick="navGo('referat',this)">Referatlar</button>
+            <button class="nav-tab" data-nav="kurs" onclick="navGo('kurs',this)">Kurs ishlari</button>
+            <button class="nav-tab" data-nav="diplom" onclick="navGo('diplom',this)">Diplom ishlari</button>
+            <button class="nav-tab" data-nav="slayd" onclick="navGo('slayd',this)">Slaydlar</button>
+            <button class="nav-tab" data-nav="dars" onclick="navGo('dars',this)">Dars ishlanmalar</button>
+            <button class="nav-tab" data-nav="subscription" onclick="navGo('subscription',this)">⭐ Obuna rejalari</button>
+        </nav>
+    </header>
+
+    <!-- ======== PAGE: HOME ======== -->
+    <div class="page active" id="page-home">
+        <div class="hero">
+            <h1>O'zbekistondagi eng katta ta'lim resurslari kutubxonasi</h1>
+            <p>Referat, kurs ishi, diplom ishi, slayd va dars ishlanmalarini bepul yuklab oling</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-num" id="statTotal">57,000+</div>
+                    <div class="stat-lbl">Hujjatlar</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">120+</div>
+                    <div class="stat-lbl">Fanlar</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">2,400+</div>
+                    <div class="stat-lbl">Kunlik foydalanuvchi</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">Bepul</div>
+                    <div class="stat-lbl">Asosiy kirish</div>
+                </div>
+            </div>
+        </div>
+        <div class="type-bar">
+            <div class="type-bar-in" id="typeBar">
+                <button class="type-btn active" data-type="barchasi" onclick="fType('barchasi',this)">Barchasi <span class="bdg" id="bdg-barchasi">0</span></button>
+                <button class="type-btn" data-type="referat" onclick="fType('referat',this)">Referatlar <span class="bdg" id="bdg-referat">0</span></button>
+                <button class="type-btn" data-type="slayd" onclick="fType('slayd',this)">Slaydlar <span class="bdg" id="bdg-slayd">0</span></button>
+                <button class="type-btn" data-type="kurs" onclick="fType('kurs',this)">Kurs ishlari <span class="bdg" id="bdg-kurs">0</span></button>
+                <button class="type-btn" data-type="diplom" onclick="fType('diplom',this)">Diplom ishlari <span class="bdg" id="bdg-diplom">0</span></button>
+                <button class="type-btn" data-type="dars" onclick="fType('dars',this)">Dars ishlanmalar <span class="bdg" id="bdg-dars">0</span></button>
+            </div>
+        </div>
+        <div class="main">
+            <aside class="sidebar">
+                <div class="sub-banner" id="subBanner">
+                    <h4>⭐ Premium obuna</h4>
+                    <p>Barcha premium hujjatlarni cheklovsiz yuklab oling!</p>
+                    <button class="btn-sub-sm" onclick="showPage('subscription')">Obuna bo'lish →</button>
+                </div>
+                <div class="sb-card">
+                    <div class="sb-title">📚 Fanlar bo'yicha</div>
+                    <ul class="sb-list" id="subjectList"></ul>
+                </div>
+                <div class="sb-card">
+                    <div class="sb-title">🔥 Ko'p yuklab olinganlar</div>
+                    <ul class="sb-list" id="popularList"></ul>
+                </div>
+            </aside>
+            <div class="content">
+                <div class="content-hdr">
+                    <div class="content-hdr-l">
+                        <h2 id="contentTitle">Barcha hujjatlar</h2>
+                        <p id="contentCount">Yuklanmoqda...</p>
+                    </div>
+                    <div class="content-hdr-r">
+                        <button class="btn-clr" id="clrBtn" onclick="clearSearch()">✕ Tozalash</button>
+                        <select class="sort-sel" id="sortSel" onchange="sortDocs(this.value)">
+            <option value="yangi">Yangiligi bo'yicha</option>
+            <option value="popular">Mashhurlik bo'yicha</option>
+            <option value="alifbo">Alifbo bo'yicha</option>
+          </select>
+                    </div>
+                </div>
+                <div class="doc-grid" id="docGrid"></div>
+                <div class="pagination" id="pagination"></div>
+            </div>
+        </div>
+        <footer>
+            <div class="footer-in">
+                <div class="fc">
+                    <h4>EduTalaba.uz</h4>
+                    <ul>
+                        <li><a onclick="showPage('about')">Biz haqimizda</a></li>
+                        <li><a onclick="showPage('contact')">Aloqa</a></li>
+                        <li><a>Foydalanish shartlari</a></li>
+                        <li><a>Maxfiylik siyosati</a></li>
+                    </ul>
+                </div>
+                <div class="fc">
+                    <h4>Hujjat turlari</h4>
+                    <ul>
+                        <li><a onclick="navGo('referat')">Referatlar</a></li>
+                        <li><a onclick="navGo('kurs')">Kurs ishlari</a></li>
+                        <li><a onclick="navGo('diplom')">Diplom ishlari</a></li>
+                        <li><a onclick="navGo('slayd')">Slaydlar</a></li>
+                        <li><a onclick="navGo('dars')">Dars ishlanmalar</a></li>
+                    </ul>
+                </div>
+                <div class="fc">
+                    <h4>Obuna</h4>
+                    <ul>
+                        <li><a onclick="showPage('subscription')">⭐ Premium rejalar</a></li>
+                        <li><a onclick="showPage('subscription')">Narxlar</a></li>
+                        <li><a onclick="showPage('subscription')">Korporativ tarif</a></li>
+                    </ul>
+                </div>
+                <div class="fc">
+                    <h4>Ijtimoiy tarmoqlar</h4>
+                    <ul>
+                        <li><a>📱 Telegram</a></li>
+                        <li><a>📘 Facebook</a></li>
+                        <li><a>📸 Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bot">© 2026 EduTalaba.uz — O'zbekistondagi eng katta ta'lim resurslari platformasi</div>
+        </footer>
+    </div>
+
+    <!-- ======== PAGE: SUBSCRIPTION ======== -->
+    <div class="page" id="page-subscription">
+        <div class="sub-hero">
+            <h1>⭐ EduTalaba.uz Premium Obuna</h1>
+            <p>Barcha 57,000+ hujjatni cheklovsiz yuklab oling. Har oylik, har yillik yoki korporativ rejani tanlang.</p>
+        </div>
+        <div class="plans-grid">
+            <div class="plan-card">
+                <div class="plan-name">🆓 Bepul</div>
+                <div class="plan-price">0 <span>so'm</span></div>
+                <div class="plan-period">Abadiy bepul</div>
+                <ul class="plan-features">
+                    <li><span class="ok">✓</span> Kuniga 3 ta hujjat yuklab olish</li>
+                    <li><span class="ok">✓</span> Referatlar va slaydlar</li>
+                    <li><span class="ok">✓</span> Qidiruv funksiyasi</li>
+                    <li><span class="no">✗</span> Premium hujjatlar</li>
+                    <li><span class="no">✗</span> Diplom ishlari</li>
+                    <li><span class="no">✗</span> Cheksiz yuklash</li>
+                    <li><span class="no">✗</span> Reklama yo'q</li>
+                </ul>
+                <button class="btn-choose" onclick="openM('loginModal')">Ro'yxatdan o'tish</button>
+            </div>
+            <div class="plan-card featured">
+                <div class="plan-badge">🔥 Eng mashhur</div>
+                <div class="plan-name">⭐ Oylik Premium</div>
+                <div class="plan-price">29,900 <span>so'm</span></div>
+                <div class="plan-period">Har oy to'lanadi • Istalgan vaqt bekor qiling</div>
+                <ul class="plan-features">
+                    <li><span class="ok">✓</span> Cheksiz hujjat yuklab olish</li>
+                    <li><span class="ok">✓</span> Barcha premium hujjatlar</li>
+                    <li><span class="ok">✓</span> Diplom va kurs ishlari</li>
+                    <li><span class="ok">✓</span> Reklama yo'q</li>
+                    <li><span class="ok">✓</span> Tezkor yuklab olish</li>
+                    <li><span class="ok">✓</span> Saqlangan hujjatlar</li>
+                    <li><span class="no">✗</span> Korporativ boshqaruv</li>
+                </ul>
+                <button class="btn-choose purple" onclick="openPayment('Oylik Premium','29,900 so\'m/oy')">Obuna bo'lish</button>
+            </div>
+            <div class="plan-card">
+                <div class="plan-name">💎 Yillik Premium</div>
+                <div class="plan-price">199,000 <span>so'm</span></div>
+                <div class="plan-period">Yiliga to'lanadi • 2 oy tekin!</div>
+                <ul class="plan-features">
+                    <li><span class="ok">✓</span> Oylik barcha imkoniyatlar</li>
+                    <li><span class="ok">✓</span> 44% tejamkor</li>
+                    <li><span class="ok">✓</span> Ustuvor qo'llab-quvvatlash</li>
+                    <li><span class="ok">✓</span> Hujjat tavsiya xizmati</li>
+                    <li><span class="ok">✓</span> Maxsus chegirmalar</li>
+                    <li><span class="ok">✓</span> Yuklab olish tarixi</li>
+                    <li><span class="no">✗</span> Korporativ boshqaruv</li>
+                </ul>
+                <button class="btn-choose purple" onclick="openPayment('Yillik Premium','199,000 so\'m/yil')">Obuna bo'lish</button>
+            </div>
+            <div class="plan-card">
+                <div class="plan-name">🏢 Korporativ</div>
+                <div class="plan-price">490,000 <span>so'm</span></div>
+                <div class="plan-period">Yiliga • 10 gacha foydalanuvchi</div>
+                <ul class="plan-features">
+                    <li><span class="ok">✓</span> 10 ta hisob bir rejada</li>
+                    <li><span class="ok">✓</span> Admin boshqaruv paneli</li>
+                    <li><span class="ok">✓</span> Korporativ hujjat yuklash</li>
+                    <li><span class="ok">✓</span> API kirish huquqi</li>
+                    <li><span class="ok">✓</span> Maxsus trener</li>
+                    <li><span class="ok">✓</span> SLA kafolat</li>
+                    <li><span class="ok">✓</span> Korporativ boshqaruv</li>
+                </ul>
+                <button class="btn-choose" onclick="openPayment('Korporativ','490,000 so\'m/yil')">Bog'lanish</button>
+            </div>
+        </div>
+        <div class="sub-features">
+            <h2>Nima uchun EduTalaba.uz Premium?</h2>
+            <div class="feat-grid">
+                <div class="feat-item">
+                    <div class="feat-icon">📚</div>
+                    <h4>57,000+ hujjat</h4>
+                    <p>Barcha fanlar bo'yicha keng ma'lumotlar bazasi</p>
+                </div>
+                <div class="feat-item">
+                    <div class="feat-icon">⚡</div>
+                    <h4>Tezkor yuklab olish</h4>
+                    <p>Premium serverlar orqali 10x tezroq</p>
+                </div>
+                <div class="feat-item">
+                    <div class="feat-icon">🚫</div>
+                    <h4>Reklama yo'q</h4>
+                    <p>Reklama chiqmasdan qulay ish muhiti</p>
+                </div>
+                <div class="feat-item">
+                    <div class="feat-icon">💾</div>
+                    <h4>Saqlash imkoni</h4>
+                    <p>Sevimli hujjatlaringizni saqlang</p>
+                </div>
+                <div class="feat-item">
+                    <div class="feat-icon">🔄</div>
+                    <h4>Yangilanishlar</h4>
+                    <p>Har hafta yangi hujjatlar qo'shiladi</p>
+                </div>
+                <div class="feat-item">
+                    <div class="feat-icon">📞</div>
+                    <h4>Yordam xizmati</h4>
+                    <p>24/7 texnik yordam va qo'llab-quvvatlash</p>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <div class="footer-in">
+                <div class="fc">
+                    <h4>EduTalaba.uz</h4>
+                    <ul>
+                        <li><a onclick="showPage('home')">Bosh sahifa</a></li>
+                        <li><a>Haqimizda</a></li>
+                        <li><a>Aloqa</a></li>
+                    </ul>
+                </div>
+                <div class="fc">
+                    <h4>Obuna</h4>
+                    <ul>
+                        <li><a onclick="showPage('subscription')">Narxlar</a></li>
+                        <li><a>FAQ</a></li>
+                        <li><a>Qaytarish siyosati</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bot">© 2025 EduTalaba.uz</div>
+        </footer>
+    </div>
+
+    <!-- ======== PAGE: PROFILE ======== -->
+    <div class="page" id="page-profile">
+        <div class="profile-wrap">
+            <div class="profile-top">
+                <div class="profile-ava" id="profAva">J</div>
+                <div class="profile-info">
+                    <h2 id="profName">Jasur Abdullayev</h2>
+                    <p id="profEmail">jasur@example.com</p>
+                    <div class="profile-badge" id="profBadge">⭐ Premium foydalanuvchi</div>
+                </div>
+                <div style="margin-left:auto;display:flex;gap:8px">
+                    <button class="btn-add" onclick="openM('editProfileModal')">✏ Tahrirlash</button>
+                    <button class="btn-choose purple" style="padding:8px 14px;font-size:13px" onclick="showPage('subscription')">⬆ Tarifni yangilash</button>
+                </div>
+            </div>
+            <div class="profile-tabs">
+                <button class="ptab active" onclick="switchPTab('saved',this)">💾 Saqlangan</button>
+                <button class="ptab" onclick="switchPTab('history',this)">📥 Yuklab olinganlar</button>
+                <button class="ptab" onclick="switchPTab('subscription',this)">⭐ Obuna</button>
+                <button class="ptab" onclick="switchPTab('settings',this)">⚙ Sozlamalar</button>
+            </div>
+            <div class="pane active" id="pane-saved">
+                <div class="saved-grid" id="savedGrid"></div>
+            </div>
+            <div class="pane" id="pane-history">
+                <div class="admin-table-wrap">
+                    <table class="admin-table" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th>Hujjat nomi</th>
+                                <th>Fan</th>
+                                <th>Turi</th>
+                                <th>Sana</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTbody"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="pane" id="pane-subscription">
+                <div class="sub-status-card" id="subStatusCard">
+                    <h3>⭐ Oylik Premium</h3>
+                    <p>Cheksiz yuklash, barcha premium hujjatlar</p>
+                    <div class="expires">Muddat: 2026-yil 15-iyun</div>
+                </div>
+                <div class="admin-table-wrap">
+                    <div class="admin-table-hdr">
+                        <h3>To'lov tarixi</h3>
+                    </div>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Sana</th>
+                                <th>Reja</th>
+                                <th>Summa</th>
+                                <th>Holat</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2026-05-15</td>
+                                <td>Oylik Premium</td>
+                                <td>29,900 so'm</td>
+                                <td><span class="badge green">To'langan</span></td>
+                            </tr>
+                            <tr>
+                                <td>2026-04-15</td>
+                                <td>Oylik Premium</td>
+                                <td>29,900 so'm</td>
+                                <td><span class="badge green">To'langan</span></td>
+                            </tr>
+                            <tr>
+                                <td>2026-03-15</td>
+                                <td>Oylik Premium</td>
+                                <td>29,900 so'm</td>
+                                <td><span class="badge green">To'langan</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="pane" id="pane-settings">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                    <div class="sb-card" style="margin:0">
+                        <div class="sb-title">🔔 Bildirishnomalar</div>
+                        <div style="padding:14px">
+                            <div class="toggle-row"><span>Yangi hujjatlar</span><label class="toggle"><input type="checkbox" checked><span class="toggle-sl"></span></label></div>
+                            <div class="toggle-row"><span>Obuna eslatmasi</span><label class="toggle"><input type="checkbox" checked><span class="toggle-sl"></span></label></div>
+                            <div class="toggle-row"><span>Email xabarnomalar</span><label class="toggle"><input type="checkbox"><span class="toggle-sl"></span></label></div>
+                        </div>
+                    </div>
+                    <div class="sb-card" style="margin:0">
+                        <div class="sb-title">🔒 Xavfsizlik</div>
+                        <div style="padding:14px;display:flex;flex-direction:column;gap:10px">
+                            <button class="btn-choose" style="font-size:13px;padding:9px" onclick="openM('changePwdModal')">🔑 Parolni o'zgartirish</button>
+                            <button class="btn-choose" style="background:#fee2e2;color:#991b1b;font-size:13px;padding:9px" onclick="logout()">🚪 Hisobdan chiqish</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======== PAGE: ADMIN ======== -->
+    <div class="page" id="page-admin">
+        <div class="admin-wrap">
+            <div class="admin-sidebar">
+                <div class="admin-logo">
+                    <div class="logo-ic" style="width:30px;height:30px;font-size:14px">ET</div><span>EduTalaba<b>.uz</b> Admin</span></div>
+                <ul class="admin-nav">
+                    <li><a class="active" onclick="adminPane('dashboard',this)"><span class="icon">📊</span> Dashboard</a></li>
+                    <li><a onclick="adminPane('docs',this)"><span class="icon">📄</span> Hujjatlar</a></li>
+                    <li><a onclick="adminPane('users',this)"><span class="icon">👥</span> Foydalanuvchilar</a></li>
+                    <li><a onclick="adminPane('subscriptions',this)"><span class="icon">⭐</span> Obunalar</a></li>
+                    <li><a onclick="adminPane('payments',this)"><span class="icon">💳</span> To'lovlar</a></li>
+                    <li><a onclick="adminPane('categories',this)"><span class="icon">📁</span> Kategoriyalar</a></li>
+                    <li><a onclick="adminPane('reports',this)"><span class="icon">📈</span> Hisobotlar</a></li>
+                    <li><a onclick="adminPane('settings',this)"><span class="icon">⚙</span> Sozlamalar</a></li>
+                    <li style="margin-top:auto"><a onclick="showPage('home')"><span class="icon">🏠</span> Saytga qaytish</a></li>
+                </ul>
+            </div>
+            <div class="admin-main">
+                <div class="admin-topbar">
+                    <h1 id="adminTitle">Dashboard</h1>
+                    <div class="admin-topbar-r">
+                        <span style="font-size:13px;color:var(--muted)">Admin: <b>Sardor M.</b></span>
+                        <button class="btn-sm blue" onclick="showPage('home')">← Saytga qaytish</button>
+                    </div>
+                </div>
+                <div class="admin-content">
+
+                    <!-- DASHBOARD -->
+                    <div class="admin-pane active" id="apane-dashboard">
+                        <div class="stats-row">
+                            <div class="stat-card">
+                                <div class="sc-lbl">Jami hujjatlar</div>
+                                <div class="sc-val">57,641</div>
+                                <div class="sc-sub">↑ +124 bu hafta</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="sc-lbl">Jami foydalanuvchi</div>
+                                <div class="sc-val">18,430</div>
+                                <div class="sc-sub">↑ +312 bu hafta</div>
+                            </div>
+                            <div class="stat-card purple">
+                                <div class="sc-lbl">Premium obunalar</div>
+                                <div class="sc-val">2,841</div>
+                                <div class="sc-sub">↑ +87 bu oy</div>
+                            </div>
+                            <div class="stat-card gold">
+                                <div class="sc-lbl">Bu oylik daromad</div>
+                                <div class="sc-val">84.9M</div>
+                                <div class="sc-sub">so'm • ↑ +12%</div>
+                            </div>
+                        </div>
+                        <div class="chart-row">
+                            <div class="chart-card">
+                                <h4>📊 Hujjat turlari bo'yicha</h4>
+                                <div class="bar-chart">
+                                    <div class="bar-row">
+                                        <div class="bar-lbl">Referatlar</div>
+                                        <div class="bar-track">
+                                            <div class="bar-fill" style="width:65%;background:#2d9e63"></div>
+                                        </div>
+                                        <div class="bar-val">37,531</div>
+                                    </div>
+                                    <div class="bar-row">
+                                        <div class="bar-lbl">Slaydlar</div>
+                                        <div class="bar-track">
+                                            <div class="bar-fill" style="width:28%;background:#8b5cf6"></div>
+                                        </div>
+                                        <div class="bar-val">15,963</div>
+                                    </div>
+                                    <div class="bar-row">
+                                        <div class="bar-lbl">Diplom</div>
+                                        <div class="bar-track">
+                                            <div class="bar-fill" style="width:2%;background:#c9860a"></div>
+                                        </div>
+                                        <div class="bar-val">1,113</div>
+                                    </div>
+                                    <div class="bar-row">
+                                        <div class="bar-lbl">Kurs ishi</div>
+                                        <div class="bar-track">
+                                            <div class="bar-fill" style="width:1%;background:#0ea5e9"></div>
+                                        </div>
+                                        <div class="bar-val">299</div>
+                                    </div>
+                                    <div class="bar-row">
+                                        <div class="bar-lbl">Dars</div>
+                                        <div class="bar-track">
+                                            <div class="bar-fill" style="width:1%;background:#f43f5e"></div>
+                                        </div>
+                                        <div class="bar-val">250</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chart-card">
+                                <h4>💳 Obuna turlari</h4>
+                                <div class="bar-chart">
+                                    <div class="bar-row">
+                                        <div class="bar-lbl">Oylik</div>
+                                        <div class="bar-track">
+                                            <div class="bar-fill" style="width:60%;background:#8b5cf6"></div>
+                                        </div>
+                                        <div class="bar-val">1,704</div>
+                                    </div>
+                                    <div class="bar-row">
+                                        <div class="bar-lbl">Yillik</div>
+                                        <div class="bar-track">
+                                            <div class="bar-fill" style="width:35%;background:#6d28d9"></div>
+                                        </div>
+                                        <div class="bar-val">994</div>
+                                    </div>
+                                    <div class="bar-row">
+                                        <div class="bar-lbl">Korporativ</div>
+                                        <div class="bar-track">
+                                            <div class="bar-fill" style="width:5%;background:#c9860a"></div>
+                                        </div>
+                                        <div class="bar-val">143</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="admin-table-wrap">
+                            <div class="admin-table-hdr">
+                                <h3>🕒 So'nggi yuklab olinganlar</h3>
+                            </div>
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Foydalanuvchi</th>
+                                        <th>Hujjat</th>
+                                        <th>Turi</th>
+                                        <th>Sana</th>
+                                        <th>Holat</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Jasur A.</td>
+                                        <td>Biologiya referati</td>
+                                        <td><span class="badge green">Referat</span></td>
+                                        <td>Bugun, 14:32</td>
+                                        <td><span class="badge green">Muvaffaqiyatli</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Malika T.</td>
+                                        <td>Fizika kurs ishi</td>
+                                        <td><span class="badge blue">Kurs ishi</span></td>
+                                        <td>Bugun, 13:18</td>
+                                        <td><span class="badge green">Muvaffaqiyatli</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Anon foydalanuvchi</td>
+                                        <td>Tarix slayd</td>
+                                        <td><span class="badge purple">Slayd</span></td>
+                                        <td>Bugun, 12:55</td>
+                                        <td><span class="badge yellow">Bepul limit</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sardor N.</td>
+                                        <td>Iqtisodiyot diplom</td>
+                                        <td><span class="badge yellow">Diplom</span></td>
+                                        <td>Bugun, 11:42</td>
+                                        <td><span class="badge green">Muvaffaqiyatli</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Dilnoza K.</td>
+                                        <td>Kimyo dars ishlanma</td>
+                                        <td><span class="badge red">Dars</span></td>
+                                        <td>Bugun, 10:30</td>
+                                        <td><span class="badge green">Muvaffaqiyatli</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- HUJJATLAR -->
+                    <div class="admin-pane" id="apane-docs">
+                        <div class="admin-filters">
+                            <input type="text" placeholder="🔍 Hujjat qidirish..." style="flex:1;min-width:200px">
+                            <select><option>Barcha turlar</option><option>Referat</option><option>Kurs ishi</option><option>Diplom</option><option>Slayd</option><option>Dars ishlanma</option></select>
+                            <select><option>Barcha fanlar</option><option>Biologiya</option><option>Fizika</option><option>Tarix</option><option>Matematika</option></select>
+                            <select><option>Barcha</option><option>Premium</option><option>Bepul</option></select>
+                            <button class="btn-add" onclick="openM('addDocModal')">+ Hujjat qo'shish</button>
+                        </div>
+                        <div class="admin-table-wrap">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Sarlavha</th>
+                                        <th>Fan</th>
+                                        <th>Turi</th>
+                                        <th>Holat</th>
+                                        <th>Yuklab olish</th>
+                                        <th>Sana</th>
+                                        <th>Amallar</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminDocTbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- FOYDALANUVCHILAR -->
+                    <div class="admin-pane" id="apane-users">
+                        <div class="admin-filters">
+                            <input type="text" placeholder="🔍 Foydalanuvchi qidirish..." style="flex:1;min-width:200px">
+                            <select><option>Barchasi</option><option>Premium</option><option>Bepul</option><option>Bloklangan</option></select>
+                            <button class="btn-add">+ Foydalanuvchi qo'shish</button>
+                        </div>
+                        <div class="admin-table-wrap">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Ism</th>
+                                        <th>Email</th>
+                                        <th>Obuna</th>
+                                        <th>Yuklab olingan</th>
+                                        <th>Ro'yxat sanasi</th>
+                                        <th>Amallar</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Jasur Abdullayev</td>
+                                        <td>jasur@mail.com</td>
+                                        <td><span class="badge purple">Premium</span></td>
+                                        <td>47</td>
+                                        <td>2025-01-12</td>
+                                        <td><button class="btn-sm blue">Ko'rish</button> <button class="btn-sm red">Blok</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>Malika Toshmatova</td>
+                                        <td>malika@mail.com</td>
+                                        <td><span class="badge purple">Yillik</span></td>
+                                        <td>132</td>
+                                        <td>2025-02-03</td>
+                                        <td><button class="btn-sm blue">Ko'rish</button> <button class="btn-sm red">Blok</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>Sardor Nazarov</td>
+                                        <td>sardor@mail.com</td>
+                                        <td><span class="badge green">Bepul</span></td>
+                                        <td>8</td>
+                                        <td>2025-03-18</td>
+                                        <td><button class="btn-sm blue">Ko'rish</button> <button class="btn-sm red">Blok</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td>Dilnoza Karimova</td>
+                                        <td>dilnoza@mail.com</td>
+                                        <td><span class="badge purple">Premium</span></td>
+                                        <td>74</td>
+                                        <td>2025-04-05</td>
+                                        <td><button class="btn-sm blue">Ko'rish</button> <button class="btn-sm red">Blok</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td>Bobur Yusupov</td>
+                                        <td>bobur@mail.com</td>
+                                        <td><span class="badge yellow">Muddati o'tgan</span></td>
+                                        <td>23</td>
+                                        <td>2025-04-22</td>
+                                        <td><button class="btn-sm blue">Ko'rish</button> <button class="btn-sm green">Faollashtirish</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>6</td>
+                                        <td>Feruza Xolmatova</td>
+                                        <td>feruza@mail.com</td>
+                                        <td><span class="badge green">Bepul</span></td>
+                                        <td>3</td>
+                                        <td>2025-05-10</td>
+                                        <td><button class="btn-sm blue">Ko'rish</button> <button class="btn-sm red">Blok</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- OBUNALAR -->
+                    <div class="admin-pane" id="apane-subscriptions">
+                        <div class="stats-row">
+                            <div class="stat-card purple">
+                                <div class="sc-lbl">Faol obunalar</div>
+                                <div class="sc-val">2,841</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="sc-lbl">Oylik obunalar</div>
+                                <div class="sc-val">1,704</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="sc-lbl">Yillik obunalar</div>
+                                <div class="sc-val">994</div>
+                            </div>
+                            <div class="stat-card gold">
+                                <div class="sc-lbl">Korporativ</div>
+                                <div class="sc-val">143</div>
+                            </div>
+                        </div>
+                        <div class="admin-table-wrap">
+                            <div class="admin-table-hdr">
+                                <h3>Faol obunalar</h3>
+                            </div>
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Foydalanuvchi</th>
+                                        <th>Reja</th>
+                                        <th>Boshlanish</th>
+                                        <th>Tugash</th>
+                                        <th>Summa</th>
+                                        <th>Holat</th>
+                                        <th>Amallar</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Jasur A.</td>
+                                        <td>Oylik Premium</td>
+                                        <td>2026-05-15</td>
+                                        <td>2026-06-15</td>
+                                        <td>29,900</td>
+                                        <td><span class="badge green">Faol</span></td>
+                                        <td><button class="btn-sm red">Bekor qilish</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Malika T.</td>
+                                        <td>Yillik Premium</td>
+                                        <td>2026-01-01</td>
+                                        <td>2027-01-01</td>
+                                        <td>199,000</td>
+                                        <td><span class="badge green">Faol</span></td>
+                                        <td><button class="btn-sm red">Bekor qilish</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Maktab #45</td>
+                                        <td>Korporativ</td>
+                                        <td>2026-04-01</td>
+                                        <td>2027-04-01</td>
+                                        <td>490,000</td>
+                                        <td><span class="badge green">Faol</span></td>
+                                        <td><button class="btn-sm red">Bekor qilish</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Bobur Y.</td>
+                                        <td>Oylik Premium</td>
+                                        <td>2026-04-20</td>
+                                        <td>2026-05-20</td>
+                                        <td>29,900</td>
+                                        <td><span class="badge yellow">Muddati o'tgan</span></td>
+                                        <td><button class="btn-sm green">Yangilash</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- TO'LOVLAR -->
+                    <div class="admin-pane" id="apane-payments">
+                        <div class="stats-row">
+                            <div class="stat-card gold">
+                                <div class="sc-lbl">Bu oylik daromad</div>
+                                <div class="sc-val">84.9M</div>
+                                <div class="sc-sub">so'm</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="sc-lbl">Jami to'lovlar</div>
+                                <div class="sc-val">5,294</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="sc-lbl">Muvaffaqiyatli</div>
+                                <div class="sc-val">5,187</div>
+                                <div class="sc-sub" style="color:var(--g)">98%</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="sc-lbl">Qaytarilgan</div>
+                                <div class="sc-val">107</div>
+                                <div class="sc-sub" style="color:#dc2626">2%</div>
+                            </div>
+                        </div>
+                        <div class="admin-filters">
+                            <input type="text" placeholder="🔍 To'lov ID yoki foydalanuvchi..." style="flex:1;min-width:200px">
+                            <select><option>Barcha metodlar</option><option>Click</option><option>Payme</option><option>Uzcard</option><option>Humo</option></select>
+                            <select><option>Barcha holat</option><option>Muvaffaqiyatli</option><option>Kutilmoqda</option><option>Rad etildi</option></select>
+                        </div>
+                        <div class="admin-table-wrap">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Foydalanuvchi</th>
+                                        <th>Reja</th>
+                                        <th>Metod</th>
+                                        <th>Summa</th>
+                                        <th>Sana</th>
+                                        <th>Holat</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#8821</td>
+                                        <td>Jasur A.</td>
+                                        <td>Oylik Premium</td>
+                                        <td>Click</td>
+                                        <td>29,900</td>
+                                        <td>2026-05-15 14:23</td>
+                                        <td><span class="badge green">Muvaffaqiyatli</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#8820</td>
+                                        <td>Nodira S.</td>
+                                        <td>Yillik Premium</td>
+                                        <td>Payme</td>
+                                        <td>199,000</td>
+                                        <td>2026-05-15 13:11</td>
+                                        <td><span class="badge green">Muvaffaqiyatli</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#8819</td>
+                                        <td>Timur R.</td>
+                                        <td>Oylik Premium</td>
+                                        <td>Uzcard</td>
+                                        <td>29,900</td>
+                                        <td>2026-05-15 11:44</td>
+                                        <td><span class="badge yellow">Kutilmoqda</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#8818</td>
+                                        <td>Zuhra M.</td>
+                                        <td>Oylik Premium</td>
+                                        <td>Humo</td>
+                                        <td>29,900</td>
+                                        <td>2026-05-14 18:30</td>
+                                        <td><span class="badge red">Rad etildi</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#8817</td>
+                                        <td>Maktab #45</td>
+                                        <td>Korporativ</td>
+                                        <td>Bank o'tkazma</td>
+                                        <td>490,000</td>
+                                        <td>2026-05-14 10:00</td>
+                                        <td><span class="badge green">Muvaffaqiyatli</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- KATEGORIYALAR -->
+                    <div class="admin-pane" id="apane-categories">
+                        <div style="display:flex;gap:14px;flex-wrap:wrap">
+                            <div class="admin-table-wrap" style="flex:1;min-width:300px">
+                                <div class="admin-table-hdr">
+                                    <h3>Fan kategoriyalari</h3>
+                                    <button class="btn-add" onclick="showToast('✅ Yangi kategoriya qo\'shish oynasi')">+ Qo'shish</button>
+                                </div>
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Fan nomi</th>
+                                            <th>Hujjat soni</th>
+                                            <th>Ko'rinish</th>
+                                            <th>Amallar</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Biologiya</td>
+                                            <td>3,241</td>
+                                            <td><span class="badge green">Ko'rinadi</span></td>
+                                            <td><button class="btn-sm blue">Tahrirlash</button></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Fizika</td>
+                                            <td>2,897</td>
+                                            <td><span class="badge green">Ko'rinadi</span></td>
+                                            <td><button class="btn-sm blue">Tahrirlash</button></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Matematika</td>
+                                            <td>3,876</td>
+                                            <td><span class="badge green">Ko'rinadi</span></td>
+                                            <td><button class="btn-sm blue">Tahrirlash</button></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Tarix</td>
+                                            <td>4,102</td>
+                                            <td><span class="badge green">Ko'rinadi</span></td>
+                                            <td><button class="btn-sm blue">Tahrirlash</button></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Kimyo</td>
+                                            <td>2,504</td>
+                                            <td><span class="badge green">Ko'rinadi</span></td>
+                                            <td><button class="btn-sm blue">Tahrirlash</button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="admin-table-wrap" style="flex:1;min-width:280px">
+                                <div class="admin-table-hdr">
+                                    <h3>Hujjat turlari</h3>
+                                </div>
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Tur</th>
+                                            <th>Soni</th>
+                                            <th>Premium?</th>
+                                            <th>Amallar</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Referat</td>
+                                            <td>37,531</td>
+                                            <td><span class="badge green">Bepul</span></td>
+                                            <td><button class="btn-sm blue">Tahrirlash</button></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Slayd</td>
+                                            <td>15,963</td>
+                                            <td><span class="badge green">Bepul</span></td>
+                                            <td><button class="btn-sm blue">Tahrirlash</button></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Kurs ishi</td>
+                                            <td>299</td>
+                                            <td><span class="badge purple">Premium</span></td>
+                                            <td><button class="btn-sm blue">Tahrirlash</button></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Diplom ishi</td>
+                                            <td>1,113</td>
+                                            <td><span class="badge purple">Premium</span></td>
+                                            <td><button class="btn-sm blue">Tahrirlash</button></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Dars ishlanma</td>
+                                            <td>250</td>
+                                            <td><span class="badge purple">Premium</span></td>
+                                            <td><button class="btn-sm blue">Tahrirlash</button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- HISOBOTLAR -->
+                    <div class="admin-pane" id="apane-reports">
+                        <div class="stats-row">
+                            <div class="stat-card gold">
+                                <div class="sc-lbl">Yillik daromad</div>
+                                <div class="sc-val">1.02B</div>
+                                <div class="sc-sub">so'm • ↑ +28%</div>
+                            </div>
+                            <div class="stat-card purple">
+                                <div class="sc-lbl">Yangi obunalar (oy)</div>
+                                <div class="sc-val">+87</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="sc-lbl">Bekor qilishlar (oy)</div>
+                                <div class="sc-val">-23</div>
+                                <div class="sc-sub" style="color:#dc2626">Churn: 0.8%</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="sc-lbl">Kunlik aktiv foydalanuvchi</div>
+                                <div class="sc-val">2,430</div>
+                            </div>
+                        </div>
+                        <div class="chart-row">
+                            <div class="chart-card">
+                                <h4>📅 Oylik daromad (so'm mln)</h4>
+                                <div class="bar-chart">
+                                    <div class="bar-row">
+                                        <div class="bar-lbl">Yan</div>
+                                        <div class="bar-track">
+                                            <div class="bar-fill" style="width:60%;background:#c9860a"></div>
+                                        </div>
+                                        <div class="bar-val">61.2M</div>
+                                    </div>
+                                    <div class="bar-row">
+                                        <div class="bar-lbl">Fev</div>
+                                        <div class="bar-track">
+                                            <div class="bar-fill" style="width:65%;background:#c9860a"></div>
+                                        </div>
+                                        <div class="bar-val">66.4M</div>
+                                    </div>
+                                    <div class="bar-row">
+                                        <div class="bar-lbl">Mar</div>
+                                        <div class="bar-track">
+                                            <div class="bar-fill" style="width:70%;background:#c9860a"></div>
+                                        </div>
+                                        <div class="bar-val">71.8M</div>
+                                    </div>
+                                    <div class="bar-row">
+                                        <div class="bar-lbl">Apr</div>
+                                        <div class="bar-track">
+                                            <div class="bar-fill" style="width:78%;background:#c9860a"></div>
+                                        </div>
+                                        <div class="bar-val">79.5M</div>
+                                    </div>
+                                    <div class="bar-row">
+                                        <div class="bar-lbl">May</div>
+                                        <div class="bar-track">
+                                            <div class="bar-fill" style="width:83%;background:#c9860a"></div>
+                                        </div>
+                                        <div class="bar-val">84.9M</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chart-card">
+                                <h4>👥 Foydalanuvchi o'sishi</h4>
+                                <div class="bar-chart">
+                                    <div class="bar-row">
+                                        <div class="bar-lbl">Yan</div>
+                                        <div class="bar-track">
+                                            <div class="bar-fill" style="width:55%;background:#2d9e63"></div>
+                                        </div>
+                                        <div class="bar-val">14,200</div>
+                                    </div>
+                                    <div class="bar-row">
+                                        <div class="bar-lbl">Fev</div>
+                                        <div class="bar-track">
+                                            <div class="bar-fill" style="width:60%;background:#2d9e63"></div>
+                                        </div>
+                                        <div class="bar-val">15,100</div>
+                                    </div>
+                                    <div class="bar-row">
+                                        <div class="bar-lbl">Mar</div>
+                                        <div class="bar-track">
+                                            <div class="bar-fill" style="width:67%;background:#2d9e63"></div>
+                                        </div>
+                                        <div class="bar-val">16,200</div>
+                                    </div>
+                                    <div class="bar-row">
+                                        <div class="bar-lbl">Apr</div>
+                                        <div class="bar-track">
+                                            <div class="bar-fill" style="width:74%;background:#2d9e63"></div>
+                                        </div>
+                                        <div class="bar-val">17,800</div>
+                                    </div>
+                                    <div class="bar-row">
+                                        <div class="bar-lbl">May</div>
+                                        <div class="bar-track">
+                                            <div class="bar-fill" style="width:80%;background:#2d9e63"></div>
+                                        </div>
+                                        <div class="bar-val">18,430</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SOZLAMALAR -->
+                    <div class="admin-pane" id="apane-settings">
+                        <div class="settings-grid">
+                            <div class="settings-section">
+                                <h3>🌐 Sayt sozlamalari</h3>
+                                <div class="fg"><label>Sayt nomi</label><input type="text" value="EduTalaba.uz"></div>
+                                <div class="fg"><label>Tavsif</label><input type="text" value="O'zbekistondagi eng katta ta'lim resurslari platformasi"></div>
+                                <div class="fg"><label>Aloqa email</label><input type="email" value="info@EduTalaba.uz"></div>
+                                <button class="btn-add">💾 Saqlash</button>
+                            </div>
+                            <div class="settings-section">
+                                <h3>💳 Obuna narxlari</h3>
+                                <div class="fg"><label>Oylik Premium (so'm)</label><input type="number" value="29900"></div>
+                                <div class="fg"><label>Yillik Premium (so'm)</label><input type="number" value="199000"></div>
+                                <div class="fg"><label>Korporativ (so'm)</label><input type="number" value="490000"></div>
+                                <button class="btn-add">💾 Saqlash</button>
+                            </div>
+                            <div class="settings-section">
+                                <h3>🔔 Tizim holati</h3>
+                                <div class="toggle-row"><span>Saytni faollashtirish</span><label class="toggle"><input type="checkbox" checked><span class="toggle-sl"></span></label></div>
+                                <div class="toggle-row"><span>Ro'yxatdan o'tishga ruxsat</span><label class="toggle"><input type="checkbox" checked><span class="toggle-sl"></span></label></div>
+                                <div class="toggle-row"><span>Bepul yuklab olish</span><label class="toggle"><input type="checkbox" checked><span class="toggle-sl"></span></label></div>
+                                <div class="toggle-row"><span>Reklama ko'rsatish</span><label class="toggle"><input type="checkbox"><span class="toggle-sl"></span></label></div>
+                                <div class="toggle-row"><span>Texnik ish rejimi</span><label class="toggle"><input type="checkbox"><span class="toggle-sl"></span></label></div>
+                            </div>
+                            <div class="settings-section">
+                                <h3>📊 To'lov metodlari</h3>
+                                <div class="toggle-row"><span>💳 Click</span><label class="toggle"><input type="checkbox" checked><span class="toggle-sl"></span></label></div>
+                                <div class="toggle-row"><span>💳 Payme</span><label class="toggle"><input type="checkbox" checked><span class="toggle-sl"></span></label></div>
+                                <div class="toggle-row"><span>💳 Uzcard</span><label class="toggle"><input type="checkbox" checked><span class="toggle-sl"></span></label></div>
+                                <div class="toggle-row"><span>💳 Humo</span><label class="toggle"><input type="checkbox" checked><span class="toggle-sl"></span></label></div>
+                                <div class="toggle-row"><span>🏦 Bank o'tkazmasi</span><label class="toggle"><input type="checkbox" checked><span class="toggle-sl"></span></label></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- /admin-content -->
+            </div>
+            <!-- /admin-main -->
+        </div>
+        <!-- /admin-wrap -->
+    </div>
+
+    <!-- ======== MODALS ======== -->
+
+    <!-- Login -->
+    <div class="overlay" id="loginModal" onclick="overlayClick(event,'loginModal')">
+        <div class="modal narrow">
+            <div class="mhdr">
+                <div class="mtitle">Hisobga kirish</div><button class="mclose" onclick="closeM('loginModal')">✕</button></div>
+            <div class="mbody">
+                <div class="ltabs">
+                    <button class="ltab active" onclick="swLtab('lsignin',this)">Kirish</button>
+                    <button class="ltab" onclick="swLtab('lsignup',this)">Ro'yxat</button>
+                </div>
+                <div class="lform active" id="lsignin">
+                    <div class="fg"><label>Email yoki telefon</label><input type="text" placeholder="email@mail.com" id="loginEmail"></div>
+                    <div class="fg"><label>Parol</label><input type="password" placeholder="••••••••" id="loginPwd"></div>
+                    <button class="btn-prim" style="width:100%" onclick="doLogin()">Kirish</button>
+                    <div class="forgot"><a onclick="closeM('loginModal');openM('forgotModal')">Parolni unutdim?</a> &nbsp;|&nbsp; <a onclick="showPage('subscription')">Obuna bo'lish</a></div>
+                </div>
+                <div class="lform" id="lsignup">
+                    <div class="fg"><label>Ism va familiya</label><input type="text" placeholder="Abdullayev Jasur" id="regName"></div>
+                    <div class="fg"><label>Email</label><input type="email" placeholder="email@mail.com" id="regEmail"></div>
+                    <div class="fg"><label>Parol</label><input type="password" placeholder="kamida 8 ta belgi" id="regPwd"></div>
+                    <button class="btn-prim" style="width:100%" onclick="doRegister()">Ro'yxatdan o'tish</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot password -->
+    <div class="overlay" id="forgotModal" onclick="overlayClick(event,'forgotModal')">
+        <div class="modal narrow">
+            <div class="mhdr">
+                <div class="mtitle">🔑 Parolni tiklash</div><button class="mclose" onclick="closeM('forgotModal')">✕</button></div>
+            <div class="mbody">
+                <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Email manzilingizni kiriting. Parol tiklash havolasi yuboramiz.</p>
+                <div class="fg"><label>Email</label><input type="email" placeholder="email@mail.com"></div>
+                <button class="btn-prim" style="width:100%" onclick="closeM('forgotModal');showToast('📧 Parol tiklash havolasi yuborildi!')">Yuborish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Doc view -->
+    <div class="overlay" id="docModal" onclick="overlayClick(event,'docModal')">
+        <div class="modal">
+            <div class="mhdr">
+                <div class="mtitle" id="mDocTitle"></div><button class="mclose" onclick="closeM('docModal')">✕</button></div>
+            <div class="mbody">
+                <div id="lockNotice" class="lock-notice" style="display:none">
+                    <div class="ln-icon">🔒</div>
+                    <div>
+                        <h4>Bu Premium hujjat</h4>
+                        <p>Yuklab olish uchun obuna kerak. Oylik 29,900 so'mdan boshlang!</p>
+                    </div>
+                </div>
+                <div class="doc-prev">
+                    <div style="font-size:52px" id="mDocEmoji">📄</div>
+                    <p>Ko'rib chiqish uchun yuklab oling</p>
+                </div>
+                <div class="info-grid">
+                    <div class="info-it"><label>Fan</label>
+                        <p id="mDocSubj">—</p>
+                    </div>
+                    <div class="info-it"><label>Turi</label>
+                        <p id="mDocType">—</p>
+                    </div>
+                    <div class="info-it"><label>Hajmi</label>
+                        <p id="mDocSize">—</p>
+                    </div>
+                    <div class="info-it"><label>Yuklab olingan</label>
+                        <p id="mDocDl">—</p>
+                    </div>
+                </div>
+                <div class="mactions">
+                    <button class="btn-prim" id="mDocDownBtn" onclick="confirmDownload()">⬇ Yuklab olish</button>
+                    <button class="btn-sec" onclick="saveDoc()">💾 Saqlash</button>
+                    <button class="btn-sec" onclick="closeM('docModal')">Yopish</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload -->
+    <div class="overlay" id="uploadModal" onclick="overlayClick(event,'uploadModal')">
+        <div class="modal">
+            <div class="mhdr">
+                <div class="mtitle">📤 Hujjat yuklash</div><button class="mclose" onclick="closeM('uploadModal')">✕</button></div>
+            <div class="mbody">
+                <div class="upzone" onclick="showToast('📁 Fayl tanlash oynasi...')">
+                    <div style="font-size:34px;margin-bottom:8px">📁</div>
+                    <p><strong>Faylni bu yerga tashlang</strong> yoki bosing</p>
+                    <p style="font-size:12px;margin-top:4px">DOC, DOCX, PDF, PPT, PPTX • Max 50 MB</p>
+                </div>
+                <div class="fg"><label>Hujjat nomi *</label><input type="text" id="upTitle" placeholder="Masalan: Biologiyadan referat..."></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                    <div class="fg"><label>Turi *</label><select id="upType"><option value="">— Tanlang —</option><option value="referat">Referat</option><option value="kurs">Kurs ishi</option><option value="diplom">Diplom ishi</option><option value="slayd">Slayd</option><option value="dars">Dars ishlanma</option></select></div>
+                    <div class="fg"><label>Fan *</label><select id="upSubj"><option value="">— Tanlang —</option></select></div>
+                </div>
+                <div class="fg"><label>Tavsif</label><textarea id="upDesc" placeholder="Hujjat haqida qisqacha..."></textarea></div>
+                <div class="mactions">
+                    <button class="btn-prim" onclick="doUpload()">⬆ Yuklash</button>
+                    <button class="btn-sec" onclick="closeM('uploadModal')">Bekor</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment -->
+    <div class="overlay" id="payModal" onclick="overlayClick(event,'payModal')">
+        <div class="modal">
+            <div class="mhdr">
+                <div class="mtitle">💳 To'lov</div><button class="mclose" onclick="closeM('payModal')">✕</button></div>
+            <div class="mbody">
+                <div class="pay-plan-info">
+                    <h4 id="payPlanName">Oylik Premium</h4>
+                    <p id="payPlanPrice">29,900 so'm / oy</p>
+                </div>
+                <div class="fg"><label>To'lov usulini tanlang</label>
+                    <div class="pay-methods">
+                        <button class="pay-method active" onclick="selPay(this)">💳 Click</button>
+                        <button class="pay-method" onclick="selPay(this)">💳 Payme</button>
+                        <button class="pay-method" onclick="selPay(this)">🏦 Uzcard</button>
+                        <button class="pay-method" onclick="selPay(this)">🏦 Humo</button>
+                    </div>
+                </div>
+                <div class="card-fields">
+                    <div class="fg"><label>Karta raqami</label><input type="text" placeholder="8600 0000 0000 0000" maxlength="19"></div>
+                    <div class="fg"><label>Muddati</label><input type="text" placeholder="MM/YY" maxlength="5"></div>
+                </div>
+                <div class="fg"><label>Karta egasining ismi</label><input type="text" placeholder="JASUR ABDULLAYEV"></div>
+                <div class="mactions">
+                    <button class="btn-prim purple" onclick="doPayment()">✅ To'lovni amalga oshirish</button>
+                    <button class="btn-sec" onclick="closeM('payModal')">Bekor</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit profile -->
+    <div class="overlay" id="editProfileModal" onclick="overlayClick(event,'editProfileModal')">
+        <div class="modal narrow">
+            <div class="mhdr">
+                <div class="mtitle">✏ Profilni tahrirlash</div><button class="mclose" onclick="closeM('editProfileModal')">✕</button></div>
+            <div class="mbody">
+                <div class="fg"><label>Ism va familiya</label><input type="text" value="Jasur Abdullayev"></div>
+                <div class="fg"><label>Email</label><input type="email" value="jasur@example.com"></div>
+                <div class="fg"><label>Telefon</label><input type="tel" placeholder="+998 90 000 00 00"></div>
+                <div class="fg"><label>Shahar</label><select><option>Toshkent</option><option>Samarqand</option><option>Buxoro</option><option>Namangan</option></select></div>
+                <button class="btn-prim" style="width:100%" onclick="closeM('editProfileModal');showToast('✅ Profil saqlandi!')">Saqlash</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change password -->
+    <div class="overlay" id="changePwdModal" onclick="overlayClick(event,'changePwdModal')">
+        <div class="modal narrow">
+            <div class="mhdr">
+                <div class="mtitle">🔑 Parolni o'zgartirish</div><button class="mclose" onclick="closeM('changePwdModal')">✕</button></div>
+            <div class="mbody">
+                <div class="fg"><label>Joriy parol</label><input type="password" placeholder="••••••••"></div>
+                <div class="fg"><label>Yangi parol</label><input type="password" placeholder="••••••••"></div>
+                <div class="fg"><label>Yangi parolni tasdiqlang</label><input type="password" placeholder="••••••••"></div>
+                <button class="btn-prim" style="width:100%" onclick="closeM('changePwdModal');showToast('✅ Parol o\'zgartirildi!')">O'zgartirish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add doc (admin) -->
+    <div class="overlay" id="addDocModal" onclick="overlayClick(event,'addDocModal')">
+        <div class="modal">
+            <div class="mhdr">
+                <div class="mtitle">+ Yangi hujjat qo'shish</div><button class="mclose" onclick="closeM('addDocModal')">✕</button></div>
+            <div class="mbody">
+                <div class="upzone" onclick="showToast('📁 Fayl tanlash...')">
+                    <div style="font-size:30px;margin-bottom:6px">📁</div>
+                    <p><strong>Fayl yuklang</strong></p>
+                </div>
+                <div class="fg"><label>Sarlavha *</label><input type="text" placeholder="Hujjat nomi"></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                    <div class="fg"><label>Turi</label><select><option>Referat</option><option>Kurs ishi</option><option>Diplom</option><option>Slayd</option><option>Dars ishlanma</option></select></div>
+                    <div class="fg"><label>Fan</label><select><option>Biologiya</option><option>Fizika</option><option>Matematika</option><option>Tarix</option></select></div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                    <div class="fg"><label>Sahifalar soni</label><input type="number" placeholder="20"></div>
+                    <div class="fg"><label>Premium?</label><select><option value="0">Bepul</option><option value="1">Premium</option></select></div>
+                </div>
+                <div class="mactions">
+                    <button class="btn-prim" onclick="closeM('addDocModal');showToast('✅ Hujjat qo\'shildi!')">Saqlash</button>
+                    <button class="btn-sec" onclick="closeM('addDocModal')">Bekor</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ===== DATA =====
+        const DOCS = [{
+            id: 1,
+            title: "Inson genomasi va genetik muhandislik",
+            subject: "Biologiya",
+            type: "referat",
+            pages: 24,
+            downloads: 3842,
+            size: "1.2 MB",
+            emoji: "📗",
+            premium: false
+        }, {
+            id: 2,
+            title: "Ikkinchi jahon urushining sabab va oqibatlari",
+            subject: "Tarix",
+            type: "referat",
+            pages: 18,
+            downloads: 2917,
+            size: "890 KB",
+            emoji: "📗",
+            premium: false
+        }, {
+            id: 3,
+            title: "Elektromagnit to'lqinlar va ularning tabiati",
+            subject: "Fizika",
+            type: "referat",
+            pages: 20,
+            downloads: 2654,
+            size: "1.1 MB",
+            emoji: "📗",
+            premium: false
+        }, {
+            id: 4,
+            title: "O'zbekiston iqtisodiyotining rivojlanish istiqbollari",
+            subject: "Iqtisodiyot",
+            type: "kurs",
+            pages: 45,
+            downloads: 1893,
+            size: "2.3 MB",
+            emoji: "📘",
+            premium: true
+        }, {
+            id: 5,
+            title: "Suyuq kristallar va ularning qo'llanilishi",
+            subject: "Kimyo",
+            type: "referat",
+            pages: 16,
+            downloads: 1765,
+            size: "780 KB",
+            emoji: "📗",
+            premium: false
+        }, {
+            id: 6,
+            title: "Milliy istiqlol g'oyasi va ma'naviyat asoslari",
+            subject: "Falsafa",
+            type: "diplom",
+            pages: 72,
+            downloads: 1432,
+            size: "3.8 MB",
+            emoji: "📙",
+            premium: true
+        }, {
+            id: 7,
+            title: "Zamonaviy kompyuter tarmoqlari va protokollar",
+            subject: "Informatika",
+            type: "kurs",
+            pages: 52,
+            downloads: 2108,
+            size: "2.7 MB",
+            emoji: "📘",
+            premium: true
+        }, {
+            id: 8,
+            title: "O'zbekiston geografiyasi — 7-sinf slaydlar",
+            subject: "Geografiya",
+            type: "slayd",
+            pages: 35,
+            downloads: 4210,
+            size: "4.5 MB",
+            emoji: "📕",
+            premium: false
+        }, {
+            id: 9,
+            title: "Differensial tenglamalar va ularning yechimlari",
+            subject: "Matematika",
+            type: "diplom",
+            pages: 88,
+            downloads: 987,
+            size: "5.1 MB",
+            emoji: "📙",
+            premium: true
+        }, {
+            id: 10,
+            title: "Ingliz tili — Present Perfect mashqlar slayd",
+            subject: "Ingliz tili",
+            type: "slayd",
+            pages: 28,
+            downloads: 3501,
+            size: "3.2 MB",
+            emoji: "📕",
+            premium: false
+        }, {
+            id: 11,
+            title: "Ekologik muammolar va tabiatni muhofaza qilish",
+            subject: "Ekologiya",
+            type: "referat",
+            pages: 22,
+            downloads: 2241,
+            size: "1.0 MB",
+            emoji: "📗",
+            premium: false
+        }, {
+            id: 12,
+            title: "Tibbiyot etikasi va bioetika asoslari",
+            subject: "Tibbiyot",
+            type: "kurs",
+            pages: 48,
+            downloads: 876,
+            size: "2.1 MB",
+            emoji: "📘",
+            premium: true
+        }, {
+            id: 13,
+            title: "Nazokatli xulq-atvor va odobnoma darslari",
+            subject: "Odobnoma",
+            type: "dars",
+            pages: 30,
+            downloads: 1654,
+            size: "1.8 MB",
+            emoji: "📓",
+            premium: true
+        }, {
+            id: 14,
+            title: "Algebra — 9-sinf tenglamalar sistemasi slayd",
+            subject: "Algebra",
+            type: "slayd",
+            pages: 22,
+            downloads: 3120,
+            size: "2.9 MB",
+            emoji: "📕",
+            premium: false
+        }, {
+            id: 15,
+            title: "O'zbek adabiyoti — Navoiy g'azallari tahlili",
+            subject: "Adabiyot",
+            type: "referat",
+            pages: 19,
+            downloads: 2780,
+            size: "960 KB",
+            emoji: "📗",
+            premium: false
+        }, {
+            id: 16,
+            title: "Korxonalar iqtisodiyoti: asosiy tushunchalar",
+            subject: "Iqtisodiyot",
+            type: "diplom",
+            pages: 95,
+            downloads: 1123,
+            size: "4.2 MB",
+            emoji: "📙",
+            premium: true
+        }, {
+            id: 17,
+            title: "Psixologiya — Shaxsning rivojlanish bosqichlari",
+            subject: "Psixologiya",
+            type: "kurs",
+            pages: 44,
+            downloads: 1345,
+            size: "2.0 MB",
+            emoji: "📘",
+            premium: true
+        }, {
+            id: 18,
+            title: "Astronomiya — Quyosh sistemasi slaydlar to'plami",
+            subject: "Astronomiya",
+            type: "slayd",
+            pages: 40,
+            downloads: 2987,
+            size: "5.6 MB",
+            emoji: "📕",
+            premium: false
+        }, {
+            id: 19,
+            title: "Jismoniy tarbiya dars ishlanmalari to'plami",
+            subject: "Jismoniy tarbiya",
+            type: "dars",
+            pages: 60,
+            downloads: 1876,
+            size: "3.1 MB",
+            emoji: "📓",
+            premium: true
+        }, {
+            id: 20,
+            title: "Rus tili grammatikasi — boshlang'ich sinf darslari",
+            subject: "Rus tili",
+            type: "dars",
+            pages: 38,
+            downloads: 1432,
+            size: "2.4 MB",
+            emoji: "📓",
+            premium: true
+        }, {
+            id: 21,
+            title: "Fuqarolik huquqi asoslari",
+            subject: "Huquqshunoslik",
+            type: "kurs",
+            pages: 50,
+            downloads: 978,
+            size: "2.5 MB",
+            emoji: "📘",
+            premium: true
+        }, {
+            id: 22,
+            title: "Fizika — Mexanika qonunlari: test savollari",
+            subject: "Fizika",
+            type: "dars",
+            pages: 25,
+            downloads: 2345,
+            size: "1.4 MB",
+            emoji: "📓",
+            premium: false
+        }, {
+            id: 23,
+            title: "Kimyo — Organik moddalar klassifikatsiyasi slayd",
+            subject: "Kimyo",
+            type: "slayd",
+            pages: 32,
+            downloads: 2567,
+            size: "3.8 MB",
+            emoji: "📕",
+            premium: false
+        }, {
+            id: 24,
+            title: "Pedagogika — Ta'lim texnologiyalari",
+            subject: "Pedagogika",
+            type: "diplom",
+            pages: 80,
+            downloads: 843,
+            size: "4.0 MB",
+            emoji: "📙",
+            premium: true
+        }, {
+            id: 25,
+            title: "Biologiya — Hujayra tuzilishi va funksiyalari",
+            subject: "Biologiya",
+            type: "slayd",
+            pages: 36,
+            downloads: 3100,
+            size: "4.1 MB",
+            emoji: "📕",
+            premium: false
+        }, {
+            id: 26,
+            title: "Matematika — Integral va uning tatbiqlari",
+            subject: "Matematika",
+            type: "kurs",
+            pages: 55,
+            downloads: 1560,
+            size: "3.3 MB",
+            emoji: "📘",
+            premium: true
+        }, {
+            id: 27,
+            title: "O'zbek tili — Morfologiya va sintaksis qoidalari",
+            subject: "O'zbek tili",
+            type: "referat",
+            pages: 21,
+            downloads: 2100,
+            size: "1.0 MB",
+            emoji: "📗",
+            premium: false
+        }, {
+            id: 28,
+            title: "Tarix — O'rta Osiyo xonliqlari davri",
+            subject: "Tarix",
+            type: "diplom",
+            pages: 90,
+            downloads: 1200,
+            size: "4.8 MB",
+            emoji: "📙",
+            premium: true
+        }, {
+            id: 29,
+            title: "Kimyo laboratoriya ishlari — 10-sinf",
+            subject: "Kimyo",
+            type: "dars",
+            pages: 45,
+            downloads: 1890,
+            size: "2.2 MB",
+            emoji: "📓",
+            premium: false
+        }, {
+            id: 30,
+            title: "Informatika — Python dasturlash asoslari",
+            subject: "Informatika",
+            type: "slayd",
+            pages: 50,
+            downloads: 3400,
+            size: "5.0 MB",
+            emoji: "📕",
+            premium: false
+        }, {
+            id: 31,
+            title: "Falsafa — Antik Gretsiya falsafasi",
+            subject: "Falsafa",
+            type: "referat",
+            pages: 22,
+            downloads: 980,
+            size: "870 KB",
+            emoji: "📗",
+            premium: false
+        }, {
+            id: 32,
+            title: "Geografiya — Iqlim mintaqalari va landshaftlar",
+            subject: "Geografiya",
+            type: "kurs",
+            pages: 46,
+            downloads: 1340,
+            size: "2.6 MB",
+            emoji: "📘",
+            premium: true
+        }, {
+            id: 33,
+            title: "Huquqshunoslik — Jinoyat huquqi asoslari",
+            subject: "Huquqshunoslik",
+            type: "referat",
+            pages: 20,
+            downloads: 1100,
+            size: "950 KB",
+            emoji: "📗",
+            premium: false
+        }, {
+            id: 34,
+            title: "Adabiyot — Abdulla Qodiriy hayot va ijodi",
+            subject: "Adabiyot",
+            type: "dars",
+            pages: 28,
+            downloads: 2200,
+            size: "1.5 MB",
+            emoji: "📓",
+            premium: false
+        }, {
+            id: 35,
+            title: "Ingliz tili — Biznes ingliz tili kursi",
+            subject: "Ingliz tili",
+            type: "kurs",
+            pages: 60,
+            downloads: 2450,
+            size: "3.0 MB",
+            emoji: "📘",
+            premium: true
+        }, {
+            id: 36,
+            title: "Ekologiya — Tuproq degradatsiyasi muammolari",
+            subject: "Ekologiya",
+            type: "kurs",
+            pages: 42,
+            downloads: 760,
+            size: "2.0 MB",
+            emoji: "📘",
+            premium: true
+        }, ];
+
+        const TI = {
+            referat: {
+                cls: "t-ref",
+                tag: "tg-ref",
+                lbl: "Referat"
+            },
+            kurs: {
+                cls: "t-kurs",
+                tag: "tg-kurs",
+                lbl: "Kurs ishi"
+            },
+            diplom: {
+                cls: "t-dip",
+                tag: "tg-dip",
+                lbl: "Diplom ishi"
+            },
+            slayd: {
+                cls: "t-sla",
+                tag: "tg-sla",
+                lbl: "Slayd"
+            },
+            dars: {
+                cls: "t-dar",
+                tag: "tg-dar",
+                lbl: "Dars ishlanma"
+            }
+        };
+
+        // ===== STATE =====
+        let S = {
+            filter: "barchasi",
+            subject: null,
+            sort: "yangi",
+            page: 1,
+            q: null
+        };
+        let user = null; // null=guest, {name,email,premium:bool}
+        let saved = [];
+        let dlHistory = [];
+        let curDoc = null;
+        const PER = 12;
+
+        // ===== INIT =====
+        function init() {
+            document.getElementById('siteHeader').style.display = 'block';
+            // badges
+            ['referat', 'slayd', 'kurs', 'diplom', 'dars'].forEach(t => {
+                const el = document.getElementById('bdg-' + t);
+                if (el) el.textContent = DOCS.filter(d => d.type === t).length;
+            });
+            document.getElementById('bdg-barchasi').textContent = DOCS.length;
+            // sidebar subjects
+            const sc = {};
+            DOCS.forEach(d => {
+                sc[d.subject] = (sc[d.subject] || 0) + 1
+            });
+            const subs = Object.entries(sc).sort((a, b) => b[1] - a[1]);
+            document.getElementById('subjectList').innerHTML = subs.map(([s, c]) =>
+                `<li><a onclick="fSubject('${s}',this)" href="#">${s}<span class="cnt">${c}</span></a></li>`).join('');
+            // popular
+            const top5 = [...DOCS].sort((a, b) => b.downloads - a.downloads).slice(0, 5);
+            document.getElementById('popularList').innerHTML = top5.map(d =>
+                `<li><a onclick="openDoc(${d.id})" href="#" style="font-size:12px">${d.title.slice(0,36)}…<span class="cnt">${d.downloads.toLocaleString()}</span></a></li>`).join('');
+            // upload subject select
+            const us = document.getElementById('upSubj');
+            subs.forEach(([s]) => {
+                const o = document.createElement('option');
+                o.value = s;
+                o.textContent = s;
+                us.appendChild(o)
+            });
+            // admin doc table
+            buildAdminDocTable();
+            // profile data
+            buildProfileData();
+            render();
+        }
+
+        function buildAdminDocTable() {
+            document.getElementById('adminDocTbody').innerHTML = DOCS.slice(0, 15).map((d, i) => `
+    <tr><td>${i+1}</td><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${d.title}</td><td>${d.subject}</td>
+    <td><span class="badge ${d.type==='referat'?'green':d.type==='slayd'?'purple':d.type==='kurs'?'blue':d.type==='dars'?'red':'yellow'}">${TI[d.type].lbl}</span></td>
+    <td><span class="badge ${d.premium?'purple':'green'}">${d.premium?'Premium':'Bepul'}</span></td>
+    <td>${d.downloads.toLocaleString()}</td><td>2026-05-${String(15-i).padStart(2,'0')}</td>
+    <td><button class="btn-sm blue" onclick="showToast('✏ Tahrirlash oynasi')">Tahrirlash</button> <button class="btn-sm red" onclick="showToast('🗑 Hujjat o\\'chirildi')">O'chirish</button></td></tr>`).join('');
+        }
+
+        function buildProfileData() {
+            // saved
+            const s3 = DOCS.filter(d => !d.premium).slice(0, 6);
+            document.getElementById('savedGrid').innerHTML = s3.map(d => {
+                const t = TI[d.type];
+                return `<div class="doc-card" onclick="openDoc(${d.id})">
+      <div class="doc-thumb ${t.cls}"><span style="font-size:32px">${d.emoji}</span><span class="doc-tag ${t.tag}">${t.lbl}</span></div>
+      <div class="doc-body"><div class="doc-title" style="font-size:12px">${d.title}</div></div>
+    </div>`;
+            }).join('');
+            // history
+            document.getElementById('historyTbody').innerHTML = DOCS.slice(0, 8).map(d => `
+    <tr><td>${d.title.slice(0,40)}…</td><td>${d.subject}</td><td>${TI[d.type].lbl}</td><td>2026-05-${Math.floor(Math.random()*28+1).toString().padStart(2,'0')}</td></tr>`).join('');
+        }
+
+        // ===== RENDER ===== 
+        function getData() {
+            let docs = [...DOCS];
+            if (S.q) {
+                const q = S.q.toLowerCase();
+                docs = docs.filter(d => d.title.toLowerCase().includes(q) || d.subject.toLowerCase().includes(q) || TI[d.type].lbl.toLowerCase().includes(q));
+            } else {
+                if (S.filter !== 'barchasi') docs = docs.filter(d => d.type === S.filter);
+                if (S.subject) docs = docs.filter(d => d.subject === S.subject);
+            }
+            if (S.sort === 'popular') docs.sort((a, b) => b.downloads - a.downloads);
+            else if (S.sort === 'alifbo') docs.sort((a, b) => a.title.localeCompare(b.title, 'uz'));
+            else docs.sort((a, b) => b.id - a.id);
+            return docs;
+        }
+
+        function render() {
+            const docs = getData();
+            const total = docs.length,
+                pages = Math.ceil(total / PER);
+            if (S.page > pages && pages > 0) S.page = pages;
+            // title/count
+            let title = 'Barcha hujjatlar';
+            if (S.q) title = `"${S.q}" bo'yicha natijalar`;
+            else if (S.subject) title = S.subject + ' bo\'yicha hujjatlar';
+            else {
+                const lbls = {
+                    barchasi: 'Barcha hujjatlar',
+                    referat: 'Referatlar',
+                    kurs: 'Kurs ishlari',
+                    diplom: 'Diplom ishlari',
+                    slayd: 'Slaydlar',
+                    dars: 'Dars ishlanmalar'
+                };
+                title = lbls[S.filter] || 'Hujjatlar';
+            }
+            document.getElementById('contentTitle').textContent = title;
+            document.getElementById('contentCount').textContent = total > 0 ? `Jami ${total.toLocaleString()} ta hujjat topildi` : 'Hujjat topilmadi';
+            document.getElementById('clrBtn').style.display = S.q ? 'block' : 'none';
+            // cards
+            const pg = docs.slice((S.page - 1) * PER, S.page * PER);
+            const isPrem = user && user.premium;
+            const grid = document.getElementById('docGrid');
+            if (!docs.length) {
+                grid.innerHTML = '<div class="empty"><div class="ei">😔</div><p>Hech narsa topilmadi</p><span>Boshqa kalit so\'z bilan qidiring</span></div>';
+                return;
+            }
+            grid.innerHTML = pg.map(d => {
+                        const t = TI[d.type];
+                        const locked = d.premium && !isPrem;
+                        return `<div class="doc-card${locked?' locked':''}" onclick="${locked?`openLocked(${d.id})`:`openDoc(${d.id})`}">
+      <div class="doc-thumb ${t.cls}">
+        <span style="font-size:36px">${d.emoji}</span>
+        <span class="doc-tag ${t.tag}">${t.lbl}</span>
+        ${d.premium?'<span class="premium-tag">⭐ Premium</span>':''}
+      </div>
+      <div class="doc-body">
+        <div class="doc-title">${d.title}</div>
+        <div class="doc-meta"><span class="doc-subj">${d.subject}</span><span class="doc-pages">${d.pages} bet</span></div>
+      </div>
+      <div class="doc-footer">
+        <span class="doc-dl">⬇ ${d.downloads.toLocaleString()}</span>
+        <button class="btn-dl${locked?' locked-btn':''}" onclick="event.stopPropagation();${locked?`openLocked(${d.id})`:`qDl(${d.id})`}">${locked?'🔒 Obuna':'⬇ Olish'}</button>
+      </div>
+    </div>`;}).join('');
+  renderPag(pages);
+}
+
+function renderPag(pages){
+  const pg=document.getElementById('pagination');
+  if(pages<=1){pg.innerHTML='';return;}
+  const cur=S.page;let html='';
+  const mk=(n,lbl,act,dots)=>`<button class="pg-btn${act?' active':''}${dots?' dots':''}" onclick="${dots?'':('goP('+n+')')}">${lbl||n}</button>`;
+  html+=mk(1,1,cur===1);
+  if(cur>3)html+=mk(0,'…',false,true);
+  for(let i=Math.max(2,cur-1);i<=Math.min(pages-1,cur+1);i++)html+=mk(i,i,i===cur);
+  if(cur<pages-2)html+=mk(0,'…',false,true);
+  if(pages>1)html+=mk(pages,pages,cur===pages);
+  pg.innerHTML=html;
+}
+
+// ===== FILTERS =====
+function fType(type,btn){
+  S.filter=type;S.subject=null;S.q=null;S.page=1;
+  document.getElementById('srchIn').value='';
+  document.querySelectorAll('.type-btn').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  else document.querySelector(`[data-type="${type}"]`)?.classList.add('active');
+  document.querySelectorAll('#subjectList a').forEach(a=>a.classList.remove('act'));
+  render();
+}
+
+function fSubject(sub,el){
+  S.subject=S.subject===sub?null:sub;
+  S.filter='barchasi';S.q=null;S.page=1;
+  document.getElementById('srchIn').value='';
+  document.querySelectorAll('#subjectList a').forEach(a=>a.classList.remove('act'));
+  if(S.subject&&el)el.classList.add('act');
+  document.querySelectorAll('.type-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector('[data-type="barchasi"]')?.classList.add('active');
+  render();
+  window.scrollTo({top:280,behavior:'smooth'});
+}
+
+function sortDocs(v){S.sort=v;S.page=1;render();}
+function goP(n){S.page=n;render();window.scrollTo({top:260,behavior:'smooth'});}
+
+function navGo(type,btn){
+  if(type==='subscription'){showPage('subscription');return;}
+  document.querySelectorAll('.nav-tab').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  fType(type,null);
+  if(document.getElementById('page-home').classList.contains('active'))return;
+  showPage('home');
+}
+
+// ===== SEARCH =====
+function doSearch(){
+  const q=document.getElementById('srchIn').value.trim();
+  if(!q){clearSearch();return;}
+  S.q=q;S.filter='barchasi';S.subject=null;S.page=1;
+  document.querySelectorAll('.type-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector('[data-type="barchasi"]')?.classList.add('active');
+  document.querySelectorAll('#subjectList a').forEach(a=>a.classList.remove('act'));
+  showPage('home');render();
+}
+function clearSearch(){S.q=null;S.page=1;document.getElementById('srchIn').value='';document.getElementById('clrBtn').style.display='none';render();}
+
+// ===== DOC MODAL =====
+function openDoc(id){
+  const d=DOCS.find(x=>x.id===id);if(!d)return;
+  curDoc=d;const t=TI[d.type];const isPrem=user&&user.premium;const locked=d.premium&&!isPrem;
+  document.getElementById('mDocTitle').textContent=d.title;
+  document.getElementById('mDocEmoji').textContent=d.emoji;
+  document.getElementById('mDocSubj').textContent=d.subject;
+  document.getElementById('mDocType').textContent=t.lbl;
+  document.getElementById('mDocSize').textContent=d.size;
+  document.getElementById('mDocDl').textContent=d.downloads.toLocaleString()+' marta';
+  const lockEl=document.getElementById('lockNotice');
+  const dlBtn=document.getElementById('mDocDownBtn');
+  if(locked){lockEl.style.display='flex';dlBtn.textContent='⭐ Obuna bo\'lish';dlBtn.classList.add('purple');}
+  else{lockEl.style.display='none';dlBtn.textContent='⬇ Yuklab olish';dlBtn.classList.remove('purple');}
+  openM('docModal');
+}
+
+function openLocked(id){openDoc(id);}
+
+function confirmDownload(){
+  const isPrem=user&&user.premium;
+  if(curDoc&&curDoc.premium&&!isPrem){closeM('docModal');showPage('subscription');return;}
+  if(!user){closeM('docModal');openM('loginModal');return;}
+  curDoc.downloads++;closeM('docModal');
+  showToast(`✅ "${curDoc.title.slice(0,32)}..." yuklab olindi!`);render();
+}
+
+function qDl(id){
+  const d=DOCS.find(x=>x.id===id);if(!d)return;
+  if(!user){openM('loginModal');return;}
+  d.downloads++;showToast(`✅ "${d.title.slice(0,32)}..." yuklab olindi!`);render();
+}
+
+function saveDoc(){
+  if(!user){closeM('docModal');openM('loginModal');return;}
+  showToast('💾 Hujjat saqlandingizga qo\'shildi!');
+}
+
+// ===== PAGES =====
+function showPage(pg){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('page-'+pg);
+  if(el)el.classList.add('active');
+  // hide header on admin
+  document.getElementById('siteHeader').style.display=pg==='admin'?'none':'block';
+  if(pg==='home')render();
+  window.scrollTo(0,0);
+}
+
+function showAdmin(){showPage('admin');}
+
+// ===== AUTH =====
+function doLogin(){
+  const email=document.getElementById('loginEmail').value.trim();
+  if(!email){showToast('⚠️ Email kiriting!');return;}
+  user={name:'Jasur Abdullayev',email,premium:true};
+  updateUserUI();closeM('loginModal');
+  showToast('✅ Tizimga muvaffaqiyatli kirdingiz!');render();
+}
+function doRegister(){
+  const name=document.getElementById('regName').value.trim();
+  const email=document.getElementById('regEmail').value.trim();
+  if(!name||!email){showToast('⚠️ Barcha maydonlarni to\'ldiring!');return;}
+  user={name,email,premium:false};
+  updateUserUI();closeM('loginModal');
+  showToast('✅ Ro\'yxatdan o\'tdingiz! Xush kelibsiz!');render();
+}
+function logout(){user=null;updateUserUI();showPage('home');showToast('👋 Tizimdan chiqildi');}
+function updateUserUI(){
+  const g=document.getElementById('guestBtns');
+  const u=document.getElementById('userBtns');
+  const av=document.getElementById('avatarBtn');
+  const sb=document.getElementById('subBanner');
+  if(user){
+    g.style.display='none';u.style.display='flex';av.style.display='flex';
+    av.textContent=user.name[0].toUpperCase();
+    if(user.premium&&sb)sb.style.display='none';
+    document.getElementById('profName').textContent=user.name;
+    document.getElementById('profEmail').textContent=user.email;
+    document.getElementById('profBadge').textContent=user.premium?'⭐ Premium foydalanuvchi':'🆓 Bepul foydalanuvchi';
+    document.getElementById('profBadge').style.background=user.premium?'var(--premf)':'var(--gl)';
+    document.getElementById('profBadge').style.color=user.premium?'#8b5cf6':'var(--g)';
+    document.getElementById('profBadge').style.borderColor=user.premium?'#c4b5fd':'var(--gd)';
+  }else{
+    g.style.display='flex';u.style.display='none';av.style.display='none';
+    if(sb)sb.style.display='block';
+  }
+}
+
+// ===== SUBSCRIPTION / PAYMENT =====
+function openPayment(planName,planPrice){
+  document.getElementById('payPlanName').textContent=planName;
+  document.getElementById('payPlanPrice').textContent=planPrice;
+  closeM('loginModal');
+  if(!user){openM('loginModal');return;}
+  closeM('loginModal');openM('payModal');
+}
+function doPayment(){
+  closeM('payModal');
+  if(user)user.premium=true;
+  updateUserUI();
+  showToast('🎉 Obuna muvaffaqiyatli faollashtirildi! Xush kelibsiz Premium!');
+  render();
+}
+function selPay(btn){
+  document.querySelectorAll('.pay-method').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ===== UPLOAD =====
+function doUpload(){
+  const t=document.getElementById('upTitle').value.trim();
+  const tp=document.getElementById('upType').value;
+  const s=document.getElementById('upSubj').value;
+  if(!t||!tp||!s){showToast('⚠️ Barcha majburiy maydonlarni to\'ldiring!');return;}
+  if(!user){closeM('uploadModal');openM('loginModal');return;}
+  closeM('uploadModal');
+  document.getElementById('upTitle').value='';
+  document.getElementById('upType').value='';
+  document.getElementById('upSubj').value='';
+  document.getElementById('upDesc').value='';
+  showToast('📤 Hujjat yuborildi! Ko\'rib chiqilgandan so\'ng joylashtiriladi.');
+}
+
+// ===== ADMIN PANES =====
+function adminPane(pane,btn){
+  document.querySelectorAll('.admin-pane').forEach(p=>p.classList.remove('active'));
+  document.getElementById('apane-'+pane)?.classList.add('active');
+  document.querySelectorAll('.admin-nav a').forEach(a=>a.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  const titles={dashboard:'Dashboard',docs:'Hujjatlar',users:'Foydalanuvchilar',subscriptions:'Obunalar',payments:"To'lovlar",categories:'Kategoriyalar',reports:'Hisobotlar',settings:'Sozlamalar'};
+  document.getElementById('adminTitle').textContent=titles[pane]||pane;
+}
+
+// ===== PROFILE TABS =====
+function switchPTab(tab,btn){
+  document.querySelectorAll('.ptab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('pane-'+tab)?.classList.add('active');
+}
+
+// ===== LOGIN TABS =====
+function swLtab(tab,btn){
+  document.querySelectorAll('.ltab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.lform').forEach(f=>f.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(tab)?.classList.add('active');
+}
+
+// ===== MODALS =====
+function openM(id){document.getElementById(id)?.classList.add('open');document.body.style.overflow='hidden';}
+function closeM(id){document.getElementById(id)?.classList.remove('open');document.body.style.overflow='';}
+function overlayClick(e,id){if(e.target===document.getElementById(id))closeM(id);}
+
+// ===== TOAST =====
+let tTimer=null;
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  if(tTimer)clearTimeout(tTimer);
+  tTimer=setTimeout(()=>t.classList.remove('show'),3400);
+}
+
+// ===== KEYBOARD =====
+document.getElementById('srchIn').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch();if(e.key==='Escape')clearSearch();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.overlay.open').forEach(o=>{o.classList.remove('open');document.body.style.overflow=''});}});
+
+init();
+    </script>
+</body>
+
+</html>
